@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ROAD TO SNBT 2027 — Brain Academy Bogor Permata</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- MathJax 3 Configuration & CDN -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+      },
+      startup: {
+        typeset: false
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @keyframes urgentBlink {
+      0%, 100% {
+        background-color: #dc2626;
+        border-color: #991b1b;
+        color: #ffffff;
+        transform: scale(1);
+      }
+      50% {
+        background-color: #fee2e2;
+        border-color: #ef4444;
+        color: #b91c1c;
+        transform: scale(1.03);
+      }
+    }
+
+    .timer-urgent-blink {
+      animation: urgentBlink 0.85s infinite ease-in-out;
+    }
+
+    .option-card {
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .option-card:not(:disabled):hover {
+      transform: translateY(-1px);
+      border-color: #2563eb;
+      background-color: #eff6ff;
+    }
+
+    .option-card:disabled {
+      cursor: not-allowed;
+    }
+
+    /* Custom scrollbar for stimulus passage */
+    .passage-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .passage-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .passage-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between select-none">
+
+  <!-- =====================================================================
+       STICKY HEADER (IDENTITAS RESMI KIRI & FLOATING TIMER / BADGE KANAN)
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <!-- Header Kiri: 2 Logo Resmi + Teks Identitas -->
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <a href="https://ibb.co.com/FqHthPMJ" target="_blank" rel="noopener noreferrer" title="Ruangguru">
+            <img src="https://i.ibb.co.com/YT0GNrM8/15deeda1acc7759659777b4a36da6456.jpg" alt="Ruangguru" class="h-8 w-8 sm:h-9 sm:w-9 rounded-lg object-cover shadow-sm" />
+          </a>
+          <a href="https://ibb.co.com/6cdwc3RP" target="_blank" rel="noopener noreferrer" title="Brain Academy">
+            <img src="https://i.ibb.co.com/fVcFVhYp/logo-header-ba-2.png" alt="Brain Academy" class="h-8 sm:h-9 w-auto object-contain" />
+          </a>
+        </div>
+        <div class="min-w-0">
+          <p class="font-sans font-extrabold text-xs sm:text-sm md:text-base text-slate-900 tracking-tight truncate">
+            [BAC Bogor - Permata (Road to SNBT 2027)]
+          </p>
+          <p id="header-student-info" class="hidden text-[11px] sm:text-xs font-medium text-slate-500 truncate"></p>
+        </div>
+      </div>
+
+      <!-- Header Kanan: Badge Subtes & Floating Countdown Timer -->
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="header-stage-badge" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">
+          Persiapan Sesi
+        </span>
+        <div id="floating-timer-box" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 font-mono font-bold text-sm sm:text-base shadow-sm bg-blue-600 border-blue-700 text-white transition-colors">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span id="timer-display">00:30</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT AREA
+  ====================================================================== -->
+  <main class="flex-grow max-w-5xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
+
+    <!-- LOADING OVERLAY (Saat memuat state IndexedDB / localStorage) -->
+    <section id="view-loading" class="flex flex-col items-center justify-center py-20 text-center">
+      <div class="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mb-4"></div>
+      <p class="text-sm font-semibold text-slate-600">Memuat sesi latihan...</p>
+    </section>
+
+    <!-- VIEW 0: DEADLINE NOTICE (Jika di luar periode & ENABLE_DEADLINE = true) -->
+    <section id="view-deadline" class="hidden max-w-xl mx-auto">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-lg p-6 sm:p-8 text-center">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </div>
+        <h1 class="font-sans font-extrabold text-2xl text-blue-700 tracking-tight">ROAD TO SNBT 2027</h1>
+        <p class="text-xs sm:text-sm font-semibold text-slate-500 mt-1">Diagnostic &amp; Weekly Mastery Drill — Brain Academy Bogor Permata</p>
+        <div class="mt-6 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
+          <h2 id="deadline-title" class="font-bold text-base sm:text-lg mb-1">Periode Latihan Belum Dibuka / Telah Berakhir</h2>
+          <p id="deadline-message" class="text-sm leading-relaxed">
+            Latihan mingguan ini hanya dapat diakses pada periode resmi: <strong>1 Desember – 6 Desember 2026</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: HALAMAN AWAL (WELCOMING PAGE) & FORMULIR IDENTITAS -->
+    <section id="view-welcome" class="hidden max-w-2xl mx-auto">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
+        <!-- Banner Atas -->
+        <div class="bg-gradient-to-r from-blue-50 via-indigo-50 to-sky-50 border-b border-blue-100 px-6 sm:px-8 py-6 text-center">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-blue-600 text-white tracking-wide uppercase mb-2.5 shadow-sm">
+            Sistem Evaluasi Berstandar CBT
+          </span>
+          <h1 class="font-sans font-extrabold text-2xl sm:text-4xl text-blue-700 tracking-tight">
+            Road to SNBT 2027
+          </h1>
+          <p class="font-sans font-semibold text-xs sm:text-base text-slate-700 mt-1.5">
+            Diagnostic &amp; Weekly Mastery Drill — Brain Academy Bogor Permata
+          </p>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Aturan Pengerjaan Soal Latihan -->
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-4 sm:p-5">
+            <h2 class="font-bold text-sm sm:text-base text-slate-900 mb-3 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-blue-600 text-white text-xs font-extrabold flex items-center justify-center">!</span>
+              Aturan Pengerjaan Soal Latihan
+            </h2>
+            <ol class="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed list-none">
+              <li class="flex items-start gap-2.5">
+                <span class="font-bold text-blue-700 shrink-0">a.</span>
+                <div>
+                  <span>Latihan terbagi menjadi 2 bagian:</span>
+                  <ul class="mt-1.5 space-y-1 pl-4 border-l-2 border-blue-200 text-slate-600">
+                    <li><strong>Tahap 1:</strong> Latihan soal penguatan konsep Matematika Dasar sesuai kemampuan siswa (Sistem Diagnostik Adaptif).</li>
+                    <li><strong>Tahap 2:</strong> Latihan mingguan SNBT subtes Penalaran Matematika.</li>
+                  </ul>
+                </div>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-bold text-blue-700 shrink-0">b.</span>
+                <span>Latihan akan terbuka untuk dikerjakan selama periode: <strong>1 Desember – 6 Desember 2026</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-bold text-blue-700 shrink-0">c.</span>
+                <span>Jawaban hanya bisa diklik 1 kali ya dan pembahasan soal akan muncul setelah periode latihan berakhir.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="font-bold text-blue-700 shrink-0">d.</span>
+                <span>Pada akhir latihan ini, siswa dapat langsung melihat skor akhir dan analisisnya.</span>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Pesan Motivasi -->
+          <div class="bg-blue-50/80 border border-blue-200 rounded-xl px-4 py-3.5 text-center">
+            <p class="text-xs sm:text-sm font-semibold text-blue-900 italic leading-relaxed">
+              &ldquo;Semangat terus ya, Brainies! Kita berikan usaha yang maksimal untuk hasil yang terbaik ya teman-teman.&rdquo;
+            </p>
+          </div>
+
+          <!-- Formulir Identitas Siswa -->
+          <form id="identity-form" class="space-y-4" novalidate>
+            <div>
+              <label for="input-student-name" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">
+                Nama Lengkap Siswa <span class="text-rose-600">*</span>
+              </label>
+              <input
+                type="text"
+                id="input-student-name"
+                autocomplete="off"
+                placeholder="Ketik nama lengkap kamu..."
+                class="select-text w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                required
+              />
+            </div>
+
+            <div>
+              <label for="select-student-class" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">
+                Pilihan Kelas <span class="text-rose-600">*</span>
+              </label>
+              <select
+                id="select-student-class"
+                class="select-text w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-medium text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+                required
+              >
+                <option value="">-- Pilih Kelas --</option>
+                <option value="12 IPA 1">12 IPA 1</option>
+                <option value="12 IPA 2">12 IPA 2</option>
+                <option value="12 IPS 1">12 IPS 1</option>
+              </select>
+            </div>
+
+            <button
+              type="submit"
+              id="btn-start-exam"
+              disabled
+              class="w-full py-3.5 px-6 rounded-xl font-bold text-sm sm:text-base text-white bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
+            >
+              <span>Mulai Latihan</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ARENA CBT (TAHAP 1 ADAPTIF & TAHAP 2 PENALARAN MATEMATIKA) -->
+    <section id="view-exam" class="hidden space-y-4 sm:space-y-5">
+      <!-- Sub-header Mobile Badge -->
+      <div class="sm:hidden flex items-center justify-between bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-sm">
+        <span id="mobile-stage-badge" class="text-xs font-bold text-blue-700">Tahap 1: Matematika Dasar</span>
+        <span id="mobile-section-label" class="text-xs font-semibold text-slate-500">Bagian A</span>
+      </div>
+
+      <!-- TAHAP 1: BILAH PROGRES BAGIAN (TANPA NOMOR SOAL) -->
+      <div id="stage1-progress-container" class="hidden bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-700 mb-2">
+          <span id="stage1-section-title">Penguatan Konsep: Bagian A</span>
+          <span id="stage1-progress-percent" class="text-blue-700">Bagian 1 / 13</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
+          <div id="stage1-progress-bar" class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full transition-all duration-300" style="width: 7.7%;"></div>
+        </div>
+      </div>
+
+      <!-- TAHAP 2: PALET NOMOR SOAL -->
+      <div id="stage2-palette-container" class="hidden bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-xs sm:text-sm font-bold text-slate-800">Navigasi Nomor Soal — Penalaran Matematika</span>
+          <div class="flex items-center gap-3 text-[11px] font-semibold text-slate-600">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> Benar</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Salah</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-white border border-slate-400 inline-block"></span> Belum</span>
+          </div>
+        </div>
+        <div id="stage2-palette-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2"></div>
+      </div>
+
+      <!-- KARTU BACAAN / STIMULUS TEKS (KHUSUS TAHAP 2) -->
+      <div id="stage2-passage-card" class="hidden bg-amber-50/60 rounded-2xl border border-amber-200/80 p-4 sm:p-6 shadow-sm">
+        <div class="flex items-center gap-2 mb-2.5">
+          <span class="px-2.5 py-0.5 rounded-md bg-amber-600 text-white text-[11px] font-extrabold uppercase tracking-wider">Stimulus Bacaan</span>
+          <h3 id="passage-title" class="font-bold text-sm sm:text-base text-slate-900"></h3>
+        </div>
+        <div id="passage-body" class="passage-scroll max-h-60 overflow-y-auto pr-1 text-xs sm:text-sm text-slate-800 leading-relaxed space-y-2.5"></div>
+      </div>
+
+      <!-- KARTU PERTANYAAN UTAMA -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-md p-5 sm:p-7">
+        <!-- Header Pertanyaan (Hanya tampil nomor di Tahap 2; di Tahap 1 disembunyikan!) -->
+        <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+          <div id="question-header-label" class="font-bold text-sm sm:text-base text-blue-700">
+            Diagnostik Konsep Matematika Dasar
+          </div>
+          <span id="question-type-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold">
+            Pilihan Ganda
+          </span>
+        </div>
+
+        <!-- Teks Soal -->
+        <div id="question-text" class="text-sm sm:text-base md:text-lg font-medium text-slate-900 leading-relaxed mb-6"></div>
+
+        <!-- Area Jawaban Dinamis (Pilihan Ganda / Isian Singkat / Tabel Benar-Salah) -->
+        <div id="answer-area" class="space-y-3"></div>
+
+        <!-- Tombol Selesai Latihan (HANYA muncul setelah SELURUH soal Tahap 1 & Tahap 2 selesai) -->
+        <div id="finish-exam-wrapper" class="hidden mt-8 pt-5 border-t border-slate-200 text-center">
+          <p class="text-xs sm:text-sm font-semibold text-emerald-700 mb-3">
+            Seluruh rangkaian soal Tahap 1 dan Tahap 2 telah selesai kamu kerjakan!
+          </p>
+          <button
+            type="button"
+            id="btn-finish-exam"
+            class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-extrabold text-sm sm:text-base text-white bg-emerald-600 hover:bg-emerald-700 shadow-lg hover:shadow-xl transition-all inline-flex items-center justify-center gap-2"
+          >
+            <span>Selesai Latihan &amp; Lihat Analisis Skor</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: CLOSING PAGE, ANALISIS SKOR, KLINIK PR, & REFLEKSI WAJIB -->
+    <section id="view-closing" class="hidden space-y-6">
+      <!-- Header Hasil Akhir -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-md p-6 sm:p-8 text-center">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 uppercase tracking-wide mb-2">
+          Laporan Hasil Evaluasi Mandiri
+        </span>
+        <h1 class="font-sans font-extrabold text-2xl sm:text-3xl text-blue-700">
+          ROAD TO SNBT 2027
+        </h1>
+        <p id="closing-student-identity" class="text-sm sm:text-base font-bold text-slate-700 mt-1"></p>
+      </div>
+
+      <!-- 2 Nilai Utama (MatDas & Penalaran Matematika) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+        <div class="bg-white rounded-2xl border-2 border-blue-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600">Tahap 1 — Diagnostik Adaptif</span>
+            <h2 class="font-bold text-base sm:text-lg text-slate-900 mt-0.5">1. Nilai Konsep Matematika Dasar</h2>
+          </div>
+          <div class="mt-4 flex items-baseline justify-between">
+            <span id="score-matdas-value" class="font-mono font-extrabold text-4xl sm:text-5xl text-blue-700">0</span>
+            <span id="score-matdas-detail" class="text-xs sm:text-sm font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-lg">0 / 0 soal</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border-2 border-indigo-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Tahap 2 — Subtes Utama SNBT</span>
+            <h2 class="font-bold text-base sm:text-lg text-slate-900 mt-0.5">2. Nilai Penalaran Matematika</h2>
+          </div>
+          <div class="mt-4 flex items-baseline justify-between">
+            <span id="score-pm-value" class="font-mono font-extrabold text-4xl sm:text-5xl text-indigo-700">0</span>
+            <span id="score-pm-detail" class="text-xs sm:text-sm font-bold text-slate-500 bg-slate-100 px-3 py-1 rounded-lg">0 / 10 soal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ringkasan Total Benar, Total Salah, & Durasi Pengerjaan -->
+      <div class="grid grid-cols-3 gap-3 sm:gap-5">
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center">
+          <p class="text-[11px] sm:text-xs font-bold text-emerald-700 uppercase">Total Benar</p>
+          <p id="summary-total-correct" class="font-mono font-extrabold text-2xl sm:text-3xl text-emerald-800 mt-1">0</p>
+        </div>
+        <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 text-center">
+          <p class="text-[11px] sm:text-xs font-bold text-rose-700 uppercase">Total Salah</p>
+          <p id="summary-total-wrong" class="font-mono font-extrabold text-2xl sm:text-3xl text-rose-800 mt-1">0</p>
+        </div>
+        <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 text-center">
+          <p class="text-[11px] sm:text-xs font-bold text-slate-600 uppercase">Durasi Total</p>
+          <p id="summary-total-duration" class="font-mono font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1">00:00</p>
+        </div>
+      </div>
+
+      <!-- Pemetaan Penguasaan Subtopik & Tombol Salin Laporan Analisis -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="font-bold text-base sm:text-lg text-slate-900">Pemetaan Penguasaan Subtopik</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Evaluasi ketuntasan konsep berdasarkan riwayat pengerjaanmu</p>
+          </div>
+          <button
+            type="button"
+            id="btn-copy-analysis"
+            class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition inline-flex items-center justify-center gap-2 shrink-0"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copy-btn-text">Salin Laporan Analisis</span>
+          </button>
+        </div>
+
+        <!-- FORMAT ANALISIS MENTAH WAJIB DI-HIDE SECARA VISUAL -->
+        <textarea id="raw-analysis-hidden" class="hidden" style="display: none;" readonly></textarea>
+
+        <div class="space-y-5">
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Tahap 1: Konsep Matematika Dasar</h3>
+            <div id="subtopic-cards-stage1" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+          <div>
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Tahap 2: Penalaran Matematika</h3>
+            <div id="subtopic-cards-stage2" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rekomendasi Agenda Konsultasi (Klinik PR BA) -->
+      <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl border border-blue-200 p-5 sm:p-7 shadow-sm">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </div>
+          <div class="flex-1">
+            <h2 class="font-bold text-base sm:text-lg text-blue-950">Rekomendasi Agenda Konsultasi (Klinik PR BA)</h2>
+            <p class="text-xs sm:text-sm text-blue-800 mt-1">
+              Bawa daftar fokus materi prioritas berikut saat sesi <strong>Klinik PR</strong> bersama Master Teacher Brain Academy Bogor Permata:
+            </p>
+            <ul id="klinik-pr-list" class="mt-3 space-y-2 text-xs sm:text-sm text-slate-800"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- BAGIAN CLOSING PALING BAWAH: FREKUENSI KELUAR TAB & REFLEKSI WAJIB -->
+      <div class="bg-white rounded-2xl border-2 border-slate-300 shadow-md p-5 sm:p-7 space-y-5">
+        <!-- Indikator Frekuensi Keluar Tab -->
+        <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-xl bg-slate-100 border border-slate-200">
+          <span class="text-xs sm:text-sm font-bold text-slate-700">Catatan Fokus &amp; Integritas Sesi (Keluar Tab / Jendela):</span>
+          <span id="closing-tab-switch-badge" class="px-3 py-1 rounded-lg font-mono font-extrabold text-xs sm:text-sm bg-slate-800 text-white">0 kali</span>
+        </div>
+
+        <!-- Form Refleksi Wajib Sebelum Menutup Website (Hanya muncul jika keluar tab > 3 kali) -->
+        <div id="reflection-box" class="hidden space-y-4">
+          <div class="p-4 rounded-xl bg-rose-50 border-2 border-rose-300">
+            <div class="flex items-center gap-2 text-rose-700 font-extrabold text-xs uppercase tracking-wider mb-1">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span>Halaman Terkunci — Wajib Mengisi Refleksi</span>
+            </div>
+            <p id="reflection-greeting" class="font-bold text-sm sm:text-base text-rose-950">
+              Hai Siswa, isilah refleksi ini sebelum kamu tutup websitenya
+            </p>
+            <p class="text-xs text-rose-800 mt-1">
+              * Karena tercatat berpindah tab/jendela lebih dari 3 kali, halaman ini tidak dapat ditutup sebelum kamu mengisi dan mengirim refleksi di bawah ini.
+            </p>
+          </div>
+
+          <form id="reflection-form" class="space-y-4">
+            <div>
+              <label for="reflection-q1" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">
+                1. Mengapa aku melakukan hal ini? <span class="text-rose-600">*</span>
+              </label>
+              <textarea
+                id="reflection-q1"
+                rows="3"
+                required
+                placeholder="Tuliskan refleksi jujurmu mengenai alasan dan tujuanmu mengerjakan latihan ini..."
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+              ></textarea>
+            </div>
+
+            <div>
+              <label for="reflection-q2" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1.5">
+                2. Apakah latihan berikutnya aku bisa melakukannya dengan fokus tanpa terganggu dengan hal lain? <span class="text-rose-600">*</span>
+              </label>
+              <textarea
+                id="reflection-q2"
+                rows="3"
+                required
+                placeholder="Tuliskan komitmen dan strategimu untuk menjaga fokus pada latihan berikutnya..."
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              id="btn-submit-reflection"
+              class="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-sm text-white bg-blue-600 hover:bg-blue-700 shadow-md transition flex items-center justify-center gap-2"
+            >
+              <span>Kirim Refleksi &amp; Selesaikan Sesi</span>
+            </button>
+          </form>
+
+          <div id="reflection-completed-banner" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-2">
+            <div class="flex items-center gap-2 font-bold text-sm">
+              <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Refleksi berhasil disimpan! Kamu sekarang diperbolehkan menutup halaman ini.</span>
+            </div>
+            <div id="reflection-saved-preview" class="text-xs text-emerald-800 pl-7 space-y-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       FOOTER KIRI (FONT PERSIS 9PT)
+  ====================================================================== -->
+  <footer class="bg-white border-t border-slate-200 py-3 px-3 sm:px-6">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      <p class="text-slate-500 font-medium" style="font-size: 9pt;">
+        Copyright &copy; [2026] Brain Academy Bogor Permata. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       PURE VANILLA JAVASCRIPT ENGINE (CBT, ADAPTIVE, SHUFFLE, DUAL AUTOSAVE)
+  ====================================================================== -->
+  <script>
+    "use strict";
+
+    /**
+     * KONFIGURASI UTAMA UJIAN & INTEGRASI BACKEND
+     * Ubah ENABLE_DEADLINE menjadi true saat periode resmi 1 Des - 6 Des 2026 dimulai.
+     * Tempelkan URL Web App Google Apps Script pada variabel GOOGLE_SCRIPT_WEB_APP_URL.
+     */
+    const EXAM_CONFIG = {
+      ENABLE_DEADLINE: false,
+      START_TIME: "2026-12-01T00:00:00+07:00",
+      END_TIME: "2026-12-06T23:59:59+07:00",
+      STAGE2_TIME_PER_QUESTION: 90
+    };
+
+    const GOOGLE_SCRIPT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzlKSLU4XuIFSsFj5U7wVRlP-Wnc_8glN_OWhi3uz8rkBOk0MGAwOKYvACXbU-IrOz0oA/exec";
+
+    /**
+     * DEFINISI BAGIAN & PEMETAAN WAKTU TAHAP 1 (BAGIAN A - M)
+     */
+    const STAGE1_SECTIONS = [
+      { code: "A", name: "Operasi Hitung Bilangan Bulat", start: 1, end: 6, timeLimit: 30 },
+      { code: "B", name: "Operasi Hitung Pecahan", start: 7, end: 12, timeLimit: 30 },
+      { code: "C", name: "Konversi ke Bentuk Desimal", start: 13, end: 18, timeLimit: 30 },
+      { code: "D", name: "Konversi ke Bentuk Pecahan", start: 19, end: 24, timeLimit: 45 },
+      { code: "E", name: "Perkalian & Pembagian Bilangan Bertanda", start: 25, end: 30, timeLimit: 45 },
+      { code: "F", name: "Persamaan Linear Satu Variabel", start: 31, end: 36, timeLimit: 50 },
+      { code: "G", name: "Perbandingan & Rasio", start: 37, end: 42, timeLimit: 50 },
+      { code: "H", name: "Manipulasi Rumus & Transposisi Variabel", start: 43, end: 48, timeLimit: 60 },
+      { code: "I", name: "Penjumlahan & Pengurangan Bentuk Aljabar", start: 49, end: 54, timeLimit: 60 },
+      { code: "J", name: "Perkalian & Penjabaran Bentuk Aljabar", start: 55, end: 60, timeLimit: 60 },
+      { code: "K", name: "Pemfaktoran Aljabar", start: 61, end: 66, timeLimit: 75 },
+      { code: "L", name: "Operasi & Rasionalisasi Bentuk Akar", start: 67, end: 72, timeLimit: 75 },
+      { code: "M", name: "Persamaan Eksponen", start: 73, end: 78, timeLimit: 75 }
+    ];
+
+    /**
+     * BANK DATA SOAL TAHAP 1: PENGUATAN KONSEP MATEMATIKA DASAR (78 BUTIR)
+     */
+    const STAGE1_QUESTIONS = [
+      // Bagian A (1-6)
+      { id: 1, section: "A", topic: "Operasi Hitung Bilangan Bulat", text: "Hasil dari $19 + 26 = \\dots$", options: { A: "44", B: "45", C: "35", D: "55" }, answer: "B" },
+      { id: 2, section: "A", topic: "Operasi Hitung Bilangan Bulat", text: "Hasil dari $56 + 39 = \\dots$", options: { A: "95", B: "85", C: "94", D: "105" }, answer: "A" },
+      { id: 3, section: "A", topic: "Operasi Hitung Bilangan Bulat", text: "Nilai dari $734 - 289 = \\dots$", options: { A: "545", B: "455", C: "445", D: "435" }, answer: "C" },
+      { id: 4, section: "A", topic: "Operasi Hitung Bilangan Bulat", text: "Hasil dari $-23 + 9 = \\dots$", options: { A: "-32", B: "-14", C: "14", D: "-12" }, answer: "B" },
+      { id: 5, section: "A", topic: "Operasi Hitung Bilangan Bulat", text: "Hasil dari $145 - 620 = \\dots$", options: { A: "-475", B: "475", C: "-485", D: "-465" }, answer: "A" },
+      { id: 6, section: "A", topic: "Operasi Hitung Bilangan Bulat", text: "Hasil perhitungan $-487 - 358 = \\dots$", options: { A: "-129", B: "845", C: "-835", D: "-845" }, answer: "D" },
+
+      // Bagian B (7-12)
+      { id: 7, section: "B", topic: "Operasi Hitung Pecahan", text: "Nilai dari $\\frac{4}{13} + \\frac{5}{13} = \\dots$", options: { A: "$\\frac{9}{13}$", B: "$\\frac{9}{26}$", C: "$\\frac{1}{13}$", D: "$\\frac{20}{13}$" }, answer: "A" },
+      { id: 8, section: "B", topic: "Operasi Hitung Pecahan", text: "Nilai dari $\\frac{5}{7} - \\frac{1}{2} = \\dots$", options: { A: "$\\frac{4}{5}$", B: "$\\frac{4}{14}$", C: "$\\frac{1}{7}$", D: "$\\frac{3}{14}$" }, answer: "D" },
+      { id: 9, section: "B", topic: "Operasi Hitung Pecahan", text: "Hasil dari $-\\frac{3}{8} + \\frac{5}{6} = \\dots$", options: { A: "$-\\frac{11}{24}$", B: "$\\frac{11}{24}$", C: "$\\frac{2}{14}$", D: "$\\frac{7}{24}$" }, answer: "B" },
+      { id: 10, section: "B", topic: "Operasi Hitung Pecahan", text: "Bentuk pecahan biasa dari $\\frac{5}{9} + 4 = \\dots$", options: { A: "$\\frac{9}{9}$", B: "$\\frac{36}{9}$", C: "$\\frac{41}{9}$", D: "$\\frac{29}{9}$" }, answer: "C" },
+      { id: 11, section: "B", topic: "Operasi Hitung Pecahan", text: "Hasil pembagian $15 \\div \\frac{5}{6} = \\dots$", options: { A: "12", B: "$\\frac{25}{2}$", C: "15", D: "18" }, answer: "D" },
+      { id: 12, section: "B", topic: "Operasi Hitung Pecahan", text: "Nilai dari $\\frac{8}{15} \\div \\frac{4}{9} = \\dots$", options: { A: "$\\frac{6}{5}$", B: "$\\frac{5}{6}$", C: "$\\frac{32}{135}$", D: "$\\frac{2}{3}$" }, answer: "A" },
+
+      // Bagian C (13-18)
+      { id: 13, section: "C", topic: "Konversi ke Bentuk Desimal", text: "Bentuk desimal dari pecahan $\\frac{9}{20}$ adalah...", options: { A: "0,92", B: "0,45", C: "0,045", D: "0,9" }, answer: "B" },
+      { id: 14, section: "C", topic: "Konversi ke Bentuk Desimal", text: "Bentuk desimal dari pecahan $\\frac{1}{8}$ adalah...", options: { A: "0,18", B: "0,25", C: "0,125", D: "0,8" }, answer: "C" },
+      { id: 15, section: "C", topic: "Konversi ke Bentuk Desimal", text: "Bentuk desimal dari pecahan campuran $5\\frac{3}{4}$ adalah...", options: { A: "5,75", B: "5,34", C: "5,3", D: "5,25" }, answer: "A" },
+      { id: 16, section: "C", topic: "Konversi ke Bentuk Desimal", text: "Bilangan desimal tak hingga $0,818181\\dots$ dapat ditulis dalam bentuk...", options: { A: "$8,1$", B: "$0,8\\overline{1}$", C: "$\\overline{81},0$", D: "$0,\\overline{81}$" }, answer: "D" },
+      { id: 17, section: "C", topic: "Konversi ke Bentuk Desimal", text: "Bentuk desimal dari $47,5\\%$ adalah...", options: { A: "4,75", B: "0,0475", C: "0,475", D: "47,5" }, answer: "C" },
+      { id: 18, section: "C", topic: "Konversi ke Bentuk Desimal", text: "Hasil konversi dari $74 \\times 10^{-4}$ ke bentuk desimal adalah...", options: { A: "0,0074", B: "0,074", C: "0,74", D: "7400" }, answer: "A" },
+
+      // Bagian D (19-24)
+      { id: 19, section: "D", topic: "Konversi ke Bentuk Pecahan", text: "Bentuk paling sederhana dari pecahan $\\frac{54}{90}$ adalah...", options: { A: "$\\frac{6}{10}$", B: "$\\frac{2}{3}$", C: "$\\frac{3}{5}$", D: "$\\frac{9}{15}$" }, answer: "C" },
+      { id: 20, section: "D", topic: "Konversi ke Bentuk Pecahan", text: "Bentuk pecahan biasa paling sederhana dari bilangan desimal $0,72$ adalah...", options: { A: "$\\frac{7}{25}$", B: "$\\frac{18}{25}$", C: "$\\frac{36}{50}$", D: "$\\frac{9}{10}$" }, answer: "B" },
+      { id: 21, section: "D", topic: "Konversi ke Bentuk Pecahan", text: "Bentuk pecahan campuran dari bilangan desimal $2,48$ adalah...", options: { A: "$2\\frac{12}{25}$", B: "$2\\frac{6}{25}$", C: "$2\\frac{24}{25}$", D: "$2\\frac{1}{2}$" }, answer: "A" },
+      { id: 22, section: "D", topic: "Konversi ke Bentuk Pecahan", text: "Bentuk pecahan biasa paling sederhana dari $85\\%$ adalah...", options: { A: "$\\frac{8}{10}$", B: "$\\frac{17}{25}$", C: "$\\frac{9}{10}$", D: "$\\frac{17}{20}$" }, answer: "D" },
+      { id: 23, section: "D", topic: "Konversi ke Bentuk Pecahan", text: "Bentuk pecahan campuran dari $425\\%$ adalah...", options: { A: "$4\\frac{1}{2}$", B: "$4\\frac{1}{4}$", C: "$4\\frac{3}{4}$", D: "$3\\frac{1}{4}$" }, answer: "B" },
+      { id: 24, section: "D", topic: "Konversi ke Bentuk Pecahan", text: "Bentuk pecahan biasa dari bilangan desimal berulang $0,444\\dots$ adalah...", options: { A: "$\\frac{4}{9}$", B: "$\\frac{4}{10}$", C: "$\\frac{2}{5}$", D: "$\\frac{4}{11}$" }, answer: "A" },
+
+      // Bagian E (25-30)
+      { id: 25, section: "E", topic: "Perkalian & Pembagian Bilangan Bertanda", text: "Nilai dari $9 \\times (-7) = \\dots$", options: { A: "63", B: "-56", C: "-72", D: "-63" }, answer: "D" },
+      { id: 26, section: "E", topic: "Perkalian & Pembagian Bilangan Bertanda", text: "Nilai dari $8 \\times \\left(-\\frac{5}{6}\\right) = \\dots$", options: { A: "$-\\frac{20}{3}$", B: "$\\frac{20}{3}$", C: "$-\\frac{40}{3}$", D: "$-\\frac{10}{3}$" }, answer: "A" },
+      { id: 27, section: "E", topic: "Perkalian & Pembagian Bilangan Bertanda", text: "Nilai dari $(-6) \\div \\left(-\\frac{3}{4}\\right) = \\dots$", options: { A: "-8", B: "$\\frac{9}{2}$", C: "8", D: "$-\\frac{9}{2}$" }, answer: "C" },
+      { id: 28, section: "E", topic: "Perkalian & Pembagian Bilangan Bertanda", text: "Hasil dari $-5 \\times \\left(-1\\frac{2}{5}\\right) = \\dots$", options: { A: "-7", B: "7", C: "6", D: "-6" }, answer: "B" },
+      { id: 29, section: "E", topic: "Perkalian & Pembagian Bilangan Bertanda", text: "Hasil perhitungan dari $0,8 \\times \\left(-\\frac{5}{12}\\right) = \\dots$", options: { A: "$\\frac{1}{3}$", B: "$-\\frac{2}{3}$", C: "$-\\frac{1}{2}$", D: "$-\\frac{1}{3}$" }, answer: "D" },
+      { id: 30, section: "E", topic: "Perkalian & Pembagian Bilangan Bertanda", text: "Hasil pembagian dari $-6 \\div 0,04 = \\dots$", options: { A: "-150", B: "150", C: "-24", D: "-15" }, answer: "A" },
+
+      // Bagian F (31-36)
+      { id: 31, section: "F", topic: "Persamaan Linear Satu Variabel", text: "Jika diketahui $6x = 78$, maka nilai dari $x + 5$ adalah...", options: { A: "13", B: "17", C: "18", D: "19" }, answer: "C" },
+      { id: 32, section: "F", topic: "Persamaan Linear Satu Variabel", text: "Jika diketahui $7x - 5 = -40$, maka nilai dari $4x$ adalah...", options: { A: "-20", B: "20", C: "-15", D: "-10" }, answer: "A" },
+      { id: 33, section: "F", topic: "Persamaan Linear Satu Variabel", text: "Jika $3x + 11 = 8x + 46$, maka nilai dari $x + 9$ adalah...", options: { A: "-2", B: "2", C: "0", D: "28" }, answer: "B" },
+      { id: 34, section: "F", topic: "Persamaan Linear Satu Variabel", text: "Jika $\\frac{1}{4}(x - 6) = 3$, maka nilai dari $2x - 11$ adalah...", options: { A: "23", B: "24", C: "26", D: "25" }, answer: "D" },
+      { id: 35, section: "F", topic: "Persamaan Linear Satu Variabel", text: "Nilai $x$ yang memenuhi persamaan $\\frac{3x - 2}{4} = \\frac{2x + 5}{3}$ adalah...", options: { A: "24", B: "25", C: "26", D: "16" }, answer: "C" },
+      { id: 36, section: "F", topic: "Persamaan Linear Satu Variabel", text: "Aku adalah sebuah bilangan. Jika aku dikalikan 5 kemudian dikurangi 8 hasilnya adalah 27. Berapakah aku?", options: { A: "6", B: "8", C: "9", D: "7" }, answer: "D" },
+
+      // Bagian G (37-42)
+      { id: 37, section: "G", topic: "Perbandingan & Rasio", text: "Jika $\\frac{x}{y} = \\frac{6}{13}$, maka rasio $x : y = \\dots$", options: { A: "$13 : 6$", B: "$6 : 13$", C: "$6 : 19$", D: "$13 : 19$" }, answer: "B" },
+      { id: 38, section: "G", topic: "Perbandingan & Rasio", text: "Jika $6x = 15y$, maka perbandingan $x : y = \\dots$", options: { A: "$2 : 5$", B: "$6 : 15$", C: "$5 : 2$", D: "$1 : 1$" }, answer: "C" },
+      { id: 39, section: "G", topic: "Perbandingan & Rasio", text: "Diketahui persamaan $4y = 9x$. Nilai pecahan dari $\\frac{x}{y}$ adalah...", options: { A: "$\\frac{9}{4}$", B: "$\\frac{4}{13}$", C: "$\\frac{4}{9}$", D: "$\\frac{9}{13}$" }, answer: "C" },
+      { id: 40, section: "G", topic: "Perbandingan & Rasio", text: "Perbandingan $u : v = 3 : 7$. Jika nilai $v = 35$, maka nilai $u$ adalah...", options: { A: "12", B: "15", C: "14", D: "21" }, answer: "B" },
+      { id: 41, section: "G", topic: "Perbandingan & Rasio", text: "Dua bilangan memiliki rasio $p : q = 5 : 9$. Jika jumlah kedua bilangan tersebut $p + q = 70$, maka nilai $p$ dan $q$ berturut-turut adalah...", options: { A: "25 dan 45", B: "20 dan 50", C: "30 dan 40", D: "25 dan 35" }, answer: "A" },
+      { id: 42, section: "G", topic: "Perbandingan & Rasio", text: "Saat ini usia Fajar empat kali usia adiknya. Jika saat ini usia adiknya adalah 4 tahun, maka lima tahun lagi usia Fajar adalah...", options: { A: "16 tahun", B: "20 tahun", C: "24 tahun", D: "21 tahun" }, answer: "D" },
+
+      // Bagian H (43-48)
+      { id: 43, section: "H", topic: "Manipulasi Rumus & Transposisi Variabel", text: "Jika diketahui hubungan dasar $p = \\frac{q}{m}$, maka nilai $m = \\dots$", options: { A: "$\\frac{p}{q}$", B: "$pq$", C: "$\\frac{q}{p}$", D: "$\\frac{1}{pq}$" }, answer: "C" },
+      { id: 44, section: "H", topic: "Manipulasi Rumus & Transposisi Variabel", text: "Jika $y = \\frac{x - 8}{k}$, maka nilai $x$ dinyatakan dalam $y$ dan $k$ adalah...", options: { A: "$ky - 8$", B: "$\\frac{y}{k} + 8$", C: "$ky + 8$", D: "$\\frac{k}{y} - 8$" }, answer: "C" },
+      { id: 45, section: "H", topic: "Manipulasi Rumus & Transposisi Variabel", text: "Jika $T = \\frac{W}{5z} + 3$, maka variabel $z$ dinyatakan dalam $W$ dan $T$ adalah...", options: { A: "$\\frac{W}{5T + 15}$", B: "$\\frac{W}{5T - 15}$", C: "$\\frac{5T - 15}{W}$", D: "$\\frac{W - 3}{5T}$" }, answer: "B" },
+      { id: 46, section: "H", topic: "Manipulasi Rumus & Transposisi Variabel", text: "Jika $a = \\sqrt{\\frac{b}{c}} + d$, maka variabel $c$ dapat dinyatakan sebagai...", options: { A: "$\\frac{b}{(a - d)^2}$", B: "$\\frac{b}{(a + d)^2}$", C: "$\\frac{(a - d)^2}{b}$", D: "$\\frac{b}{a^2 - d^2}$" }, answer: "A" },
+      { id: 47, section: "H", topic: "Manipulasi Rumus & Transposisi Variabel", text: "Dari rumus energi kinetik $E_k = \\frac{1}{2}mv^2$, besar kelajuan positif $v$ dinyatakan dalam $E_k$ dan massa $m$ adalah...", options: { A: "$\\frac{2E_k}{m}$", B: "$\\sqrt{\\frac{E_k}{2m}}$", C: "$\\frac{\\sqrt{2E_k}}{m}$", D: "$\\sqrt{\\frac{2E_k}{m}}$" }, answer: "D" },
+      { id: 48, section: "H", topic: "Manipulasi Rumus & Transposisi Variabel", text: "Dari rumus tekanan zat padat $P = \\frac{F}{A}$ dengan gaya berat $F = m \\cdot g$, nilai luas penampang $A$ dinyatakan dalam $m$, $g$, dan $P$ adalah...", options: { A: "$\\frac{P}{mg}$", B: "$Pmg$", C: "$\\frac{mg}{P}$", D: "$\\frac{m}{gP}$" }, answer: "C" },
+
+      // Bagian I (49-54)
+      { id: 49, section: "I", topic: "Penjumlahan & Pengurangan Bentuk Aljabar", text: "Bentuk sederhana dari $7x - 16x = \\dots$", options: { A: "$9x$", B: "$-9x$", C: "$-9$", D: "$23x$" }, answer: "B" },
+      { id: 50, section: "I", topic: "Penjumlahan & Pengurangan Bentuk Aljabar", text: "Hasil penyederhanaan dari $9x - (-8x) + 3x = \\dots$", options: { A: "$4x$", B: "$14x$", C: "$20$", D: "$20x$" }, answer: "D" },
+      { id: 51, section: "I", topic: "Penjumlahan & Pengurangan Bentuk Aljabar", text: "Nilai paling sederhana dari $11x^2 - 5x^2 - (-6x^2) = \\dots$", options: { A: "$12x^2$", B: "$0$", C: "$-12x^2$", D: "$12x$" }, answer: "A" },
+      { id: 52, section: "I", topic: "Penjumlahan & Pengurangan Bentuk Aljabar", text: "Bentuk sederhana dari $12x + 7x - 8y = \\dots$", options: { A: "$11xy$", B: "$19x + 8y$", C: "$19x - 8y$", D: "$19 - 8y$" }, answer: "C" },
+      { id: 53, section: "I", topic: "Penjumlahan & Pengurangan Bentuk Aljabar", text: "Hasil dari $9p^2 - (-q^2) - 4p^2 = \\dots$", options: { A: "$5p^2 - q^2$", B: "$5p^2 + q^2$", C: "$13p^2 + q^2$", D: "$5p + q$" }, answer: "B" },
+      { id: 54, section: "I", topic: "Penjumlahan & Pengurangan Bentuk Aljabar", text: "Hasil penyederhanaan dari $7a^2b + 9a^2b - 8ab^2 = \\dots$", options: { A: "$8a^2b$", B: "$16a^2b + 8ab^2$", C: "$8ab$", D: "$16a^2b - 8ab^2$" }, answer: "D" },
+
+      // Bagian J (55-60)
+      { id: 55, section: "J", topic: "Perkalian & Penjabaran Bentuk Aljabar", text: "Hasil perkalian dari $5x \\cdot x = \\dots$", options: { A: "$5x$", B: "$6x$", C: "$5x^2$", D: "$x^5$" }, answer: "C" },
+      { id: 56, section: "J", topic: "Perkalian & Penjabaran Bentuk Aljabar", text: "Hasil dari $8 \\times (y - 5) = \\dots$", options: { A: "$8y - 40$", B: "$8y - 5$", C: "$8y + 40$", D: "$y - 40$" }, answer: "A" },
+      { id: 57, section: "J", topic: "Perkalian & Penjabaran Bentuk Aljabar", text: "Hasil penjabaran dari $(p + 5)(p - 7) = \\dots$", options: { A: "$p^2 - 35$", B: "$p^2 + 2p - 35$", C: "$p^2 - 2p - 35$", D: "$p^2 - 12p - 35$" }, answer: "C" },
+      { id: 58, section: "J", topic: "Perkalian & Penjabaran Bentuk Aljabar", text: "Hasil perkalian dari $7x \\cdot 5y = \\dots$", options: { A: "$12xy$", B: "$35xy$", C: "$35x + y$", D: "$12x + y$" }, answer: "B" },
+      { id: 59, section: "J", topic: "Perkalian & Penjabaran Bentuk Aljabar", text: "Hasil dari $6ab \\times (-3b) = \\dots$", options: { A: "$-18a^2b$", B: "$18ab^2$", C: "$-ab^2$", D: "$-18ab^2$" }, answer: "D" },
+      { id: 60, section: "J", topic: "Perkalian & Penjabaran Bentuk Aljabar", text: "Penjabaran dari bentuk $3xy(4x + 5y) = \\dots$", options: { A: "$12x^2y + 15xy^2$", B: "$12x^2y + 5xy^2$", C: "$12x^2 + 15y^2$", D: "$27x^2y^2$" }, answer: "A" },
+
+      // Bagian K (61-66)
+      { id: 61, section: "K", topic: "Pemfaktoran Aljabar", text: "Bentuk faktorisasi dari $xy - xz$ adalah...", options: { A: "$y(x - z)$", B: "$x(y - z)$", C: "$z(x - y)$", D: "$xy - z$" }, answer: "B" },
+      { id: 62, section: "K", topic: "Pemfaktoran Aljabar", text: "Faktorisasi dari $4\\pi r^2 + 6\\pi rs$ adalah...", options: { A: "$2\\pi(2r^2 + 3s)$", B: "$2\\pi r(2r + 3s)$", C: "$4\\pi r(r + 3s)$", D: "$2\\pi r^2(2 + 3s)$" }, answer: "B" },
+      { id: 63, section: "K", topic: "Pemfaktoran Aljabar", text: "Faktorisasi dari bentuk $9x^2 + 24x$ adalah...", options: { A: "$3(3x^2 + 8x)$", B: "$3x(3x + 24)$", C: "$3x(3x + 8)$", D: "$9x(x + 8)$" }, answer: "C" },
+      { id: 64, section: "K", topic: "Pemfaktoran Aljabar", text: "Jika $64x^2 - 81 = (ax + b)(ax - b)$, maka nilai dari $a + b$ adalah...", options: { A: "15", B: "16", C: "17", D: "18" }, answer: "C" },
+      { id: 65, section: "K", topic: "Pemfaktoran Aljabar", text: "Jika $x^2 + 11x + 28 = (x + p)(x + q)$, maka nilai dari $p + q$ adalah...", options: { A: "11", B: "28", C: "12", D: "16" }, answer: "A" },
+      { id: 66, section: "K", topic: "Pemfaktoran Aljabar", text: "Bentuk pemfaktoran penuh dari $3x^2 + 11x + 6$ adalah...", options: { A: "$(3x + 6)(x + 1)$", B: "$(3x - 2)(x - 3)$", C: "$(3x + 2)(x + 3)$", D: "$(3x + 1)(x + 6)$" }, answer: "C" },
+
+      // Bagian L (67-72)
+      { id: 67, section: "L", topic: "Operasi & Rasionalisasi Bentuk Akar", text: "Hasil penjumlahan bentuk akar $\\sqrt{98} + \\sqrt{50} = \\dots$", options: { A: "$10\\sqrt{2}$", B: "$12\\sqrt{2}$", C: "$14\\sqrt{2}$", D: "$\\sqrt{148}$" }, answer: "B" },
+      { id: 68, section: "L", topic: "Operasi & Rasionalisasi Bentuk Akar", text: "Bentuk paling sederhana dari $\\frac{54}{\\sqrt{162}} = \\dots$", options: { A: "$3\\sqrt{2}$", B: "$6\\sqrt{2}$", C: "$9\\sqrt{2}$", D: "$\\sqrt{2}$" }, answer: "A" },
+      { id: 69, section: "L", topic: "Operasi & Rasionalisasi Bentuk Akar", text: "Bentuk rasional dari pecahan $\\frac{10}{\\sqrt{7} - \\sqrt{2}}$ adalah...", options: { A: "$5\\sqrt{7} + 5\\sqrt{2}$", B: "$2\\sqrt{7} - 2\\sqrt{2}$", C: "$2\\sqrt{7} + 2\\sqrt{2}$", D: "$\\sqrt{7} + \\sqrt{2}$" }, answer: "C" },
+      { id: 70, section: "L", topic: "Operasi & Rasionalisasi Bentuk Akar", text: "Nilai dari $\\sqrt{147} - \\sqrt{75} + \\sqrt{48} = \\dots$", options: { A: "$5\\sqrt{3}$", B: "$6\\sqrt{3}$", C: "$7\\sqrt{3}$", D: "$8\\sqrt{3}$" }, answer: "B" },
+      { id: 71, section: "L", topic: "Operasi & Rasionalisasi Bentuk Akar", text: "Bentuk pecahan rasional dari $\\frac{14}{5 + \\sqrt{11}}$ adalah...", options: { A: "$5 - \\sqrt{11}$", B: "$5 + \\sqrt{11}$", C: "$10 - 2\\sqrt{11}$", D: "$\\frac{5 - \\sqrt{11}}{2}$" }, answer: "A" },
+      { id: 72, section: "L", topic: "Operasi & Rasionalisasi Bentuk Akar", text: "Hasil perkalian bentuk akar $\\sqrt{7}(\\sqrt{28} + \\sqrt{63}) = \\dots$", options: { A: "28", B: "30", C: "35", D: "42" }, answer: "C" },
+
+      // Bagian M (73-78)
+      { id: 73, section: "M", topic: "Persamaan Eksponen", text: "Jika $x$ memenuhi persamaan $5^{x + 4} = 5^{3x - 6}$, maka nilai dari $x + 2$ adalah...", options: { A: "5", B: "7", C: "8", D: "9" }, answer: "B" },
+      { id: 74, section: "M", topic: "Persamaan Eksponen", text: "Jika $x$ memenuhi persamaan $6^{3x - 12} = 1$, maka nilai dari $x + 4$ adalah...", options: { A: "6", B: "8", C: "9", D: "10" }, answer: "B" },
+      { id: 75, section: "M", topic: "Persamaan Eksponen", text: "Nilai $x$ yang memenuhi persamaan $7^{4x - 12} = 11^{4x - 12}$ adalah...", options: { A: "2", B: "0", C: "3", D: "4" }, answer: "C" },
+      { id: 76, section: "M", topic: "Persamaan Eksponen", text: "Nilai $x$ yang memenuhi persamaan eksponen $5^{2x - 3} = 125$ adalah...", options: { A: "2", B: "3", C: "4", D: "5" }, answer: "B" },
+      { id: 77, section: "M", topic: "Persamaan Eksponen", text: "Jika $8^{x + 1} = 16^{x - 1}$, maka nilai $x$ adalah...", options: { A: "5", B: "7", C: "8", D: "9" }, answer: "B" },
+      { id: 78, section: "M", topic: "Persamaan Eksponen", text: "Nilai $x$ yang memenuhi persamaan $3^{x^2 - 16} = 1$ dengan $x > 0$ adalah...", options: { A: "2", B: "3", C: "4", D: "16" }, answer: "C" }
+    ];
+
+    /**
+     * STIMULUS BACAAN & BANK DATA SOAL TAHAP 2: PENALARAN MATEMATIKA (10 BUTIR)
+     */
+    const STAGE2_PASSAGES = {
+      TEKS_1: {
+        title: "Teks 1: Revitalisasi Taman Edukasi dan Kolam Konservasi",
+        body: `<p>Pemerintah Kota Bogor merancang revitalisasi sebuah area terbuka hijau menjadi taman edukasi botani berbentuk trapesium sama kaki. Sisi-sisi sejajar lahan tersebut masing-masing memiliki panjang $36\\text{ meter}$ di bagian utara dan $60\\text{ meter}$ di bagian selatan, sedangkan jarak tegak lurus antara kedua sisi sejajar tersebut adalah $16\\text{ meter}$.</p>
+               <p>Di bagian tengah taman akan dibangun sebuah kolam konservasi tanaman air berbentuk lingkaran penuh dengan diameter $14\\text{ meter}$. Seluruh permukaan lahan taman di luar area kolam konservasi akan ditanami rumput gajah mini berkualitas tinggi dengan biaya penanaman dan perawatan awal sebesar $\\text{Rp}35.000\\text{ per m}^2$. Selain itu, di sekeliling batas terluar taman berbentuk trapesium tersebut akan dipasang pagar pembatas dekoratif, kecuali pada bagian gerbang masuk utama di sisi selatan selebar $4\\text{ meter}$ yang dibiarkan terbuka. <em>(Gunakan nilai $\\pi = \\frac{22}{7}$)</em>.</p>`
+      },
+      TEKS_2: {
+        title: "Teks 2: Sistem Pemanenan Air Hujan dan Kemasan Logistik",
+        body: `<p>Sebuah perusahaan agroteknologi di kawasan Sentul, Kabupaten Bogor, mengembangkan sistem pemanenan air hujan (<em>rainwater harvesting</em>) untuk menyiram rumah kaca hidroponik. Air hujan ditampung ke dalam dua buah tangki silinder tertutup yang identik. Setiap tangki memiliki ukuran diameter alas $140\\text{ cm}$ dan tinggi $2\\text{ meter}$. Tangki tersebut dibuat dari pelat baja tahan karat khusus pada seluruh permukaannya (alas, selimut, dan tutup atas) untuk mencegah pertumbuhan lumut dan korosi.</p>
+               <p>Selain sistem irigasi, produk nutrisi hidroponik cair dikemas dalam botol-botol yang dimasukkan ke dalam kardus satuan berbentuk balok berukuran panjang $20\\text{ cm}$, lebar $15\\text{ cm}$, dan tinggi $10\\text{ cm}$. Kardus-kardus satuan tersebut kemudian disusun rapat ke dalam peti kemas pengiriman besar berbentuk balok dengan dimensi bagian dalam panjang $1,2\\text{ meter}$, lebar $90\\text{ cm}$, dan tinggi $80\\text{ cm}$ tanpa ruang kosong yang terbuang. <em>(Gunakan nilai $\\pi = \\frac{22}{7}$ dan $1\\text{ liter} = 1.000\\text{ cm}^3$)</em>.</p>`
+      },
+      TEKS_3: {
+        title: "Teks 3: Pengukuran Elevasi Lereng dan Pemetaan Lahan",
+        body: `<p>Tim survei agraria melakukan pemetaan kawasan agrowisata perbukitan di Puncak, Kabupaten Bogor, menggunakan pesawat nirawak (<em>drone</em>) dan alat ukur sudut. Untuk menentukan ketinggian menara pandang kayu yang berdiri tegak di atas tanah datar, seorang surveyor berdiri pada jarak horizontal $24\\text{ meter}$ dari kaki menara. Dengan menggunakan klinometer yang dipasang pada tripod setinggi $1,5\\text{ meter}$ dari permukaan tanah, surveyor membidik puncak menara pandang dan mencatat sudut elevasi sebesar $30^{\\circ}$.</p>
+               <p>Selanjutnya, tim survei menerbangkan <em>drone</em> untuk memotret peta perkebunan teh berbentuk segitiga siku-siku $ABC$ dengan siku-siku di titik $B$. Pada peta berskala $1 : 2.500$, panjang sisi siku-siku $AB$ tergambar sepanjang $12\\text{ cm}$ dan sisi siku-siku $BC$ tergambar sepanjang $16\\text{ cm}$. Di sepanjang sisi miring $AC$ pada lahan sebenarnya akan dibangun saluran drainase utama untuk mencegah erosi tanah saat curah hujan tinggi. <em>(Gunakan pendekatan $\\sqrt{3} \\approx 1,73$)</em>.</p>`
+      },
+      TEKS_4: {
+        title: "Teks 4: Konstruksi Atap Limas Gudang Logistik",
+        body: `<p>Sebuah pusat distribusi logistik modern di Cibinong, Kabupaten Bogor, membangun gedung penyimpanan utama yang memiliki atap berbentuk limas segi empat beraturan $T.ABCD$. Bagian alas atap tersebut menutupi ruangan berbentuk persegi $ABCD$ dengan panjang sisi $16\\text{ meter}$, sedangkan tinggi tegak lurus puncak atap $T$ terhadap titik pusat bidang alas $ABCD$ adalah $6\\text{ meter}$.</p>
+               <p>Seluruh bidang sisi tegak atap limas tersebut akan ditutup menggunakan lembaran panel insulasi peredam panas khusus. Untuk memperkokoh struktur atap terhadap terpaan angin kencang, dipasang pula empat batang baja penyangga utama pada setiap rusuk tegak limas ($TA, TB, TC,$ dan $TD$) serta dua batang baja pengikat diagonal pada bidang alas persegi ($AC$ dan $BD$).</p>`
+      }
+    };
+
+    const STAGE2_QUESTIONS = [
+      {
+        id: 1,
+        passageKey: "TEKS_1",
+        topic: "Geometri Datar & Biaya Area (Taman Konservasi)",
+        text: "Berdasarkan rancangan tata ruang taman pada Teks 1, berapakah total luas lahan taman yang ditanami rumput gajah mini di luar area kolam konservasi?",
+        options: {
+          A: "$154\\text{ m}^2$",
+          B: "$308\\text{ m}^2$",
+          C: "$460\\text{ m}^2$",
+          D: "$614\\text{ m}^2$",
+          E: "$768\\text{ m}^2$"
+        },
+        answer: "D"
+      },
+      {
+        id: 2,
+        passageKey: "TEKS_1",
+        topic: "Geometri Datar & Biaya Area (Taman Konservasi)",
+        isTable: true,
+        text: "Berdasarkan ukuran geometri dan rancangan anggaran pada Teks 1, tentukan kebenaran dari setiap pernyataan berikut dengan memilih <strong>Benar</strong> atau <strong>Salah</strong>!",
+        statements: [
+          "1. Panjang masing-masing sisi miring taman berbentuk trapesium sama kaki tersebut adalah $20\\text{ meter}$.",
+          "2. Total panjang pagar pembatas dekoratif yang harus dipasang di sekeliling taman (tidak termasuk gerbang masuk) adalah $136\\text{ meter}$.",
+          "3. Total biaya penanaman rumput gajah mini pada area di luar kolam konservasi adalah $\\text{Rp}21.490.000$."
+        ],
+        answer: ["Benar", "Salah", "Benar"]
+      },
+      {
+        id: 3,
+        passageKey: "TEKS_2",
+        topic: "Bangun Ruang Sisi Lengkung & Balok (Pemanenan Air Hujan)",
+        text: "Berapakah kapasitas total air hujan maksimum yang dapat ditampung oleh kedua tangki silinder tersebut secara bersamaan?",
+        options: {
+          A: "3.080 liter",
+          B: "6.160 liter",
+          C: "8.800 liter",
+          D: "12.320 liter",
+          E: "24.640 liter"
+        },
+        answer: "B"
+      },
+      {
+        id: 4,
+        passageKey: "TEKS_2",
+        topic: "Bangun Ruang Sisi Lengkung & Balok (Pemanenan Air Hujan)",
+        isInput: true,
+        text: "Berapa banyak kardus satuan produk nutrisi hidroponik maksimum yang dapat dimuat ke dalam satu peti kemas pengiriman besar tersebut?<br><span class='text-xs sm:text-sm text-slate-500 italic'>(Tuliskan angkanya saja, contoh jika 150 kardus tuliskan 150)</span>",
+        answer: "288"
+      },
+      {
+        id: 5,
+        passageKey: "TEKS_2",
+        topic: "Bangun Ruang Sisi Lengkung & Balok (Pemanenan Air Hujan)",
+        isTable: true,
+        text: "Berdasarkan spesifikasi tangki penyimpanan air dan peti kemas logistik pada Teks 2, tentukan kebenaran dari setiap pernyataan berikut!",
+        statements: [
+          "1. Luas pelat baja tahan karat yang dibutuhkan untuk membuat satu buah tangki silinder tertutup secara utuh adalah $10,34\\text{ m}^2$.",
+          "2. Jika air di dalam satu tangki terisi penuh dan digunakan untuk menyiram tanaman sebanyak $440\\text{ liter}$ per hari, maka air dalam satu tangki tersebut akan habis tepat dalam waktu $7\\text{ hari}$.",
+          "3. Jika ukuran tinggi peti kemas pengiriman diperbesar menjadi $1\\text{ meter}$ sementara panjang dan lebarnya tetap, maka kapasitas muat peti kemas akan bertambah sebanyak $72\\text{ kardus}$."
+        ],
+        answer: ["Salah", "Benar", "Benar"]
+      },
+      {
+        id: 6,
+        passageKey: "TEKS_3",
+        topic: "Trigonometri Dasar & Skala Peta (Pemetaan Lahan)",
+        text: "Berdasarkan hasil pengukuran klinometer pada Teks 3, berapakah tinggi total menara pandang kayu tersebut diukur dari permukaan tanah?",
+        options: {
+          A: "12,00 meter",
+          B: "13,50 meter",
+          C: "13,84 meter",
+          D: "14,84 meter",
+          E: "15,34 meter"
+        },
+        answer: "E"
+      },
+      {
+        id: 7,
+        passageKey: "TEKS_3",
+        topic: "Trigonometri Dasar & Skala Peta (Pemetaan Lahan)",
+        isInput: true,
+        text: "Berapakah panjang saluran drainase utama yang akan dibangun di sepanjang sisi miring $AC$ pada lahan perkebunan teh sebenarnya (dalam satuan meter)?<br><span class='text-xs sm:text-sm text-slate-500 italic'>(Tuliskan angkanya saja, contoh jika 350 meter tuliskan 350)</span>",
+        answer: "500"
+      },
+      {
+        id: 8,
+        passageKey: "TEKS_3",
+        topic: "Trigonometri Dasar & Skala Peta (Pemetaan Lahan)",
+        isTable: true,
+        text: "Berdasarkan data pengukuran lapangan dan skala peta pada Teks 3, evaluasilah kebenaran dari setiap pernyataan berikut!",
+        statements: [
+          "1. Luas lahan perkebunan teh berbentuk segitiga $ABC$ pada kondisi sebenarnya adalah $6\\text{ hektare}$ ($1\\text{ hektare} = 10.000\\text{ m}^2$).",
+          "2. Jika biaya pembangunan saluran drainase di sepanjang sisi $AC$ adalah $\\text{Rp}120.000\\text{ per meter}$, maka anggaran yang diperlukan sebesar $\\text{Rp}72.000.000$.",
+          "3. Jika surveyor bergerak maju mendekati menara sejauh $6\\text{ meter}$ dari posisi semula dan membidik puncak menara dengan tinggi tripod yang sama, maka sudut elevasi yang terbaca akan menjadi $45^{\\circ}$."
+        ],
+        answer: ["Benar", "Salah", "Salah"]
+      },
+      {
+        id: 9,
+        passageKey: "TEKS_4",
+        topic: "Bangun Ruang Sisi Datar Limas (Konstruksi Gudang)",
+        text: "Berapakah total luas panel insulasi peredam panas yang dibutuhkan untuk menutup seluruh bidang sisi tegak atap limas $T.ABCD$ tersebut?",
+        options: {
+          A: "$192\\text{ m}^2$",
+          B: "$256\\text{ m}^2$",
+          C: "$320\\text{ m}^2$",
+          D: "$576\\text{ m}^2$",
+          E: "$640\\text{ m}^2$"
+        },
+        answer: "C"
+      },
+      {
+        id: 10,
+        passageKey: "TEKS_4",
+        topic: "Bangun Ruang Sisi Datar Limas (Konstruksi Gudang)",
+        isTable: true,
+        text: "Berdasarkan struktur geometri bangun ruang atap limas $T.ABCD$ pada Teks 4, tentukan kebenaran dari setiap pernyataan berikut!",
+        statements: [
+          "1. Tinggi bidang segitiga sisi tegak atap limas (jarak dari puncak $T$ ke titik tengah salah satu sisi alas) adalah $10\\text{ meter}$.",
+          "2. Volume ruang udara yang berada tepat di bawah atap limas $T.ABCD$ adalah $512\\text{ m}^3$.",
+          "3. Panjang satu batang baja penyangga pada rusuk tegak $TA$ adalah $12\\text{ meter}$."
+        ],
+        answer: ["Benar", "Benar", "Salah"]
+      }
+    ];
+
+    /**
+     * SISTEM AUTOSAVE GANDA: INDEXEDDB + LOCALSTORAGE
+     */
+    const STORAGE_KEY = "BAC_SNBT2027_PM3_STATE_V1";
+    const IDB_NAME = "BAC_SNBT2027_CBT_DB";
+    const IDB_STORE = "exam_sessions";
+    const IDB_RECORD_KEY = "active_session";
+
+    function openIDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error("IndexedDB unavailable"));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveToIDB(data) {
+      try {
+        const db = await openIDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).put(data, IDB_RECORD_KEY);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (err) {
+        return false;
+      }
+    }
+
+    async function loadFromIDB() {
+      try {
+        const db = await openIDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const req = tx.objectStore(IDB_STORE).get(IDB_RECORD_KEY);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function saveDualState(stateObj) {
+      stateObj.updatedAt = Date.now();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stateObj));
+      } catch (e) {}
+      saveToIDB(stateObj);
+    }
+
+    async function loadDualState() {
+      let lsState = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) lsState = JSON.parse(raw);
+      } catch (e) {}
+
+      const idbState = await loadFromIDB();
+
+      if (lsState && idbState) {
+        return (idbState.updatedAt || 0) >= (lsState.updatedAt || 0) ? idbState : lsState;
+      }
+      return idbState || lsState || null;
+    }
+
+    /**
+     * STATE APLIKASI UTAMA
+     */
+    let appState = {
+      attemptId: "",
+      studentName: "",
+      studentClass: "",
+      status: "NOT_STARTED", // "NOT_STARTED" | "IN_PROGRESS" | "COMPLETED"
+      stage: 1, // 1 | 2
+      sectionIndex: 0, // 0..12 (Bagian A..M)
+      currentStage1Id: 6, // Mulai dari nomor akhir Bagian A (6)
+      currentStage2Idx: 0, // 0..9
+      remainingTime: 30,
+      cumulativeDuration: 0, // dalam detik
+      tabSwitchCount: 0,
+      shuffledOptionsMap: {}, // { "S1_6": ["D","A","C","B"], "S2_1": ["C","E","A","D","B"] }
+      stage1History: [], // [{ id, section, topic, isCorrect, isTimeout, userAnswer }]
+      stage2Answers: {}, // { "1": { isCorrect, isTimeout, userAnswer } }
+      allQuestionsDone: false,
+      syncedInitialToSheets: false,
+      reflectionSubmitted: false,
+      reflectionQ1: "",
+      reflectionQ2: "",
+      updatedAt: Date.now()
+    };
+
+    let timerInterval = null;
+    let isTransitioning = false;
+    let lastBlurTimestamp = 0;
+
+    /**
+     * HELPER FUNCTIONS
+     */
+    function generateAttemptId() {
+      return "ATT-" + Date.now() + "-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+    }
+
+    function formatMMSS(totalSeconds) {
+      const safeSec = Math.max(0, Math.floor(totalSeconds));
+      const mins = Math.floor(safeSec / 60);
+      const secs = safeSec % 60;
+      return String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+    }
+
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getShuffledOptionKeys(cacheKey, originalKeys) {
+      if (appState.shuffledOptionsMap[cacheKey] && Array.isArray(appState.shuffledOptionsMap[cacheKey])) {
+        return appState.shuffledOptionsMap[cacheKey];
+      }
+      const shuffled = fisherYatesShuffle(originalKeys);
+      appState.shuffledOptionsMap[cacheKey] = shuffled;
+      saveDualState(appState);
+      return shuffled;
+    }
+
+    function typesetMath(elements = null) {
+      if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
+        window.MathJax.typesetPromise(elements).catch(() => {});
+      }
+    }
+
+    function requestCrossBrowserFullscreen() {
+      const el = document.documentElement;
+      if (
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.mozFullScreenElement ||
+        document.msFullscreenElement
+      ) {
+        return;
+      }
+      const req =
+        el.requestFullscreen ||
+        el.webkitRequestFullscreen ||
+        el.mozRequestFullScreen ||
+        el.msRequestFullscreen;
+      if (typeof req === "function") {
+        try {
+          const promise = req.call(el);
+          if (promise && typeof promise.catch === "function") {
+            promise.catch(() => {});
+          }
+        } catch (e) {}
+      }
+    }
+
+    function switchView(viewId) {
+      ["view-loading", "view-deadline", "view-welcome", "view-exam", "view-closing"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("hidden");
+      });
+      const target = document.getElementById(viewId);
+      if (target) target.classList.remove("hidden");
+    }
+
+    /**
+     * SILENT TAB-SWITCH DETECTOR (100% HENING + ANTI-BOUNCE)
+     */
+    function handleSilentTabSwitch() {
+      if (appState.status !== "IN_PROGRESS") return;
+      const now = Date.now();
+      if (now - lastBlurTimestamp < 700) return; // Anti-bounce 700ms
+      lastBlurTimestamp = now;
+      appState.tabSwitchCount += 1;
+      saveDualState(appState);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        handleSilentTabSwitch();
+      } else if (isReflectionLockActive()) {
+        requestCrossBrowserFullscreen();
+      }
+      if (appState.status === "IN_PROGRESS") {
+        saveDualState(appState);
+      }
+    });
+
+    window.addEventListener("blur", () => {
+      handleSilentTabSwitch();
+    });
+
+    function isReflectionLockActive() {
+      return (
+        appState.status === "COMPLETED" &&
+        appState.tabSwitchCount > 3 &&
+        !appState.reflectionSubmitted
+      );
+    }
+
+    function engageAntiCloseLock() {
+      if (!isReflectionLockActive()) return;
+      try {
+        history.pushState({ reflectionLock: true }, "", window.location.href);
+      } catch (e) {}
+      requestCrossBrowserFullscreen();
+    }
+
+    window.addEventListener("popstate", () => {
+      if (isReflectionLockActive()) {
+        try {
+          history.pushState({ reflectionLock: true }, "", window.location.href);
+        } catch (e) {}
+        const box = document.getElementById("reflection-box");
+        if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!isReflectionLockActive()) return;
+      const key = (e.key || "").toLowerCase();
+      const isCloseOrReloadShortcut =
+        ((e.ctrlKey || e.metaKey) && (key === "w" || key === "r" || key === "f4")) ||
+        (e.altKey && key === "f4") ||
+        key === "f5" ||
+        key === "escape";
+
+      if (isCloseOrReloadShortcut) {
+        e.preventDefault();
+        e.stopPropagation();
+        requestCrossBrowserFullscreen();
+      }
+    }, true);
+
+    window.addEventListener("beforeunload", (e) => {
+      if (appState.status === "IN_PROGRESS") {
+        saveDualState(appState);
+      }
+      // Wajib mengisi refleksi jika keluar tab > 3 kali sebelum menutup website
+      if (isReflectionLockActive()) {
+        const msg = "Kamu tercatat keluar tab lebih dari 3 kali. Wajib mengisi refleksi terlebih dahulu sebelum menutup halaman ini!";
+        e.preventDefault();
+        e.returnValue = msg;
+        return msg;
+      }
+    });
+
+    // Re-trigger fullscreen silently on user interaction during active exam or reflection lock
+    document.addEventListener("pointerdown", () => {
+      if (appState.status === "IN_PROGRESS" || isReflectionLockActive()) {
+        requestCrossBrowserFullscreen();
+      }
+    });
+
+    /**
+     * CEK PERIODE / DEADLINE LATIHAN
+     */
+    function checkDeadlineStatus() {
+      if (!EXAM_CONFIG.ENABLE_DEADLINE) return { allowed: true };
+      const now = new Date();
+      const start = new Date(EXAM_CONFIG.START_TIME);
+      const end = new Date(EXAM_CONFIG.END_TIME);
+      if (now < start) {
+        return {
+          allowed: false,
+          title: "Periode Latihan Belum Dibuka",
+          message: "Latihan ROAD TO SNBT 2027 baru akan dibuka mulai <strong>1 Desember 2026 pukul 00:00 WIB</strong> hingga <strong>6 Desember 2026 pukul 23:59 WIB</strong>."
+        };
+      }
+      if (now > end) {
+        return {
+          allowed: false,
+          title: "Periode Latihan Telah Berakhir",
+          message: "Masa pengerjaan latihan ROAD TO SNBT 2027 (<strong>1 Desember – 6 Desember 2026</strong>) telah resmi berakhir."
+        };
+      }
+      return { allowed: true };
+    }
+
+    /**
+     * UPDATE TAMPILAN HEADER & TIMER
+     */
+    function updateHeaderDisplay() {
+      const studentInfoEl = document.getElementById("header-student-info");
+      const stageBadgeEl = document.getElementById("header-stage-badge");
+      const mobileBadgeEl = document.getElementById("mobile-stage-badge");
+      const timerBoxEl = document.getElementById("floating-timer-box");
+
+      if (appState.studentName && appState.studentClass) {
+        studentInfoEl.textContent = `${appState.studentName} • ${appState.studentClass}`;
+        studentInfoEl.classList.remove("hidden");
+      }
+
+      if (appState.status === "IN_PROGRESS") {
+        stageBadgeEl.classList.remove("hidden");
+        stageBadgeEl.classList.add("inline-flex");
+        timerBoxEl.classList.remove("hidden");
+        timerBoxEl.classList.add("flex");
+
+        if (appState.stage === 1) {
+          stageBadgeEl.textContent = "Tahap 1: Matematika Dasar";
+          mobileBadgeEl.textContent = "Tahap 1: Matematika Dasar";
+        } else {
+          stageBadgeEl.textContent = "Tahap 2: Penalaran Matematika";
+          mobileBadgeEl.textContent = "Tahap 2: Penalaran Matematika";
+        }
+      } else if (appState.status === "COMPLETED") {
+        stageBadgeEl.classList.remove("hidden");
+        stageBadgeEl.classList.add("inline-flex");
+        stageBadgeEl.textContent = "Sesi Selesai";
+        timerBoxEl.classList.add("hidden");
+        timerBoxEl.classList.remove("flex");
+      }
+    }
+
+    function renderTimerUI() {
+      const timerDisplay = document.getElementById("timer-display");
+      const timerBox = document.getElementById("floating-timer-box");
+      const rem = appState.remainingTime;
+
+      timerDisplay.textContent = formatMMSS(rem);
+
+      // Reset classes
+      timerBox.classList.remove(
+        "bg-blue-600", "border-blue-700", "text-white",
+        "bg-amber-400", "border-amber-500", "text-slate-900",
+        "timer-urgent-blink"
+      );
+
+      if (rem <= 15) {
+        timerBox.classList.add("timer-urgent-blink");
+      } else if (rem <= 30) {
+        timerBox.classList.add("bg-amber-400", "border-amber-500", "text-slate-900");
+      } else {
+        timerBox.classList.add("bg-blue-600", "border-blue-700", "text-white");
+      }
+    }
+
+    function startQuestionTimer() {
+      stopQuestionTimer();
+      renderTimerUI();
+      timerInterval = setInterval(() => {
+        if (appState.status !== "IN_PROGRESS" || appState.allQuestionsDone) {
+          stopQuestionTimer();
+          return;
+        }
+
+        if (!isTransitioning) {
+          appState.remainingTime -= 1;
+          appState.cumulativeDuration += 1;
+          renderTimerUI();
+
+          // Autosave setiap 5 detik saat timer berjalan
+          if (appState.cumulativeDuration % 5 === 0) {
+            saveDualState(appState);
+          }
+
+          if (appState.remainingTime <= 0) {
+            handleQuestionTimeout();
+          }
+        }
+      }, 1000);
+    }
+
+    function stopQuestionTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    /**
+     * LOGIKA MESIN ADAPTIF TERBALIK (TAHAP 1) & SUBTES UTAMA (TAHAP 2)
+     */
+    function getStage1QuestionById(id) {
+      return STAGE1_QUESTIONS.find((q) => q.id === id);
+    }
+
+    function renderCurrentQuestion() {
+      isTransitioning = false;
+      updateHeaderDisplay();
+      switchView("view-exam");
+
+      const stage1ProgContainer = document.getElementById("stage1-progress-container");
+      const stage2PaletteContainer = document.getElementById("stage2-palette-container");
+      const stage2PassageCard = document.getElementById("stage2-passage-card");
+      const questionHeaderLabel = document.getElementById("question-header-label");
+      const questionTypeBadge = document.getElementById("question-type-badge");
+      const questionTextEl = document.getElementById("question-text");
+      const answerAreaEl = document.getElementById("answer-area");
+      const finishWrapperEl = document.getElementById("finish-exam-wrapper");
+
+      // Cek apakah seluruh soal Tahap 1 dan Tahap 2 sudah selesai
+      if (appState.allQuestionsDone) {
+        stopQuestionTimer();
+        document.getElementById("floating-timer-box").classList.add("hidden");
+        finishWrapperEl.classList.remove("hidden");
+        return;
+      } else {
+        finishWrapperEl.classList.add("hidden");
+      }
+
+      if (appState.stage === 1) {
+        // TAHAP 1: SEMBUNYIKAN NOMOR SOAL, TAMPILKAN BILAH PROGRES BAGIAN
+        stage1ProgContainer.classList.remove("hidden");
+        stage2PaletteContainer.classList.add("hidden");
+        stage2PassageCard.classList.add("hidden");
+
+        const section = STAGE1_SECTIONS[appState.sectionIndex];
+        const q = getStage1QuestionById(appState.currentStage1Id);
+        const pct = Math.round(((appState.sectionIndex + 1) / STAGE1_SECTIONS.length) * 100);
+
+        document.getElementById("stage1-section-title").textContent = `Bagian ${section.code}: ${section.name}`;
+        document.getElementById("stage1-progress-percent").textContent = `Bagian ${section.code} (${appState.sectionIndex + 1} / ${STAGE1_SECTIONS.length})`;
+        document.getElementById("stage1-progress-bar").style.width = `${pct}%`;
+        document.getElementById("mobile-section-label").textContent = `Bagian ${section.code} / M`;
+
+        questionHeaderLabel.textContent = `Penguatan Konsep Dasar • Bagian ${section.code}`;
+        questionTypeBadge.textContent = "Pilihan Ganda";
+        questionTextEl.innerHTML = q.text;
+
+        renderMultipleChoiceOptions(`S1_${q.id}`, q.options, q.answer, (isCorrect, selectedOrigKey) => {
+          processStage1Answer(q, isCorrect, false, selectedOrigKey);
+        });
+      } else {
+        // TAHAP 2: TAMPILKAN NOMOR SOAL AKTIF, PALET WARNA, DAN STIMULUS BACAAN
+        stage1ProgContainer.classList.add("hidden");
+        stage2PaletteContainer.classList.remove("hidden");
+        stage2PassageCard.classList.remove("hidden");
+
+        const q = STAGE2_QUESTIONS[appState.currentStage2Idx];
+        const passage = STAGE2_PASSAGES[q.passageKey];
+
+        renderStage2Palette();
+
+        document.getElementById("mobile-section-label").textContent = `Soal ${q.id} / ${STAGE2_QUESTIONS.length}`;
+        document.getElementById("passage-title").textContent = passage.title;
+        document.getElementById("passage-body").innerHTML = passage.body;
+
+        questionHeaderLabel.textContent = `Soal ${q.id} dari ${STAGE2_QUESTIONS.length}`;
+        questionTextEl.innerHTML = q.text;
+
+        const existingAns = appState.stage2Answers[q.id];
+
+        if (q.isInput) {
+          questionTypeBadge.textContent = "Isian Singkat";
+          renderShortInputQuestion(q, existingAns, (isCorrect, val) => {
+            processStage2Answer(q, isCorrect, false, val);
+          });
+        } else if (q.isTable) {
+          questionTypeBadge.textContent = "Tabel Benar / Salah";
+          renderTableTrueFalseQuestion(q, existingAns, (isCorrect, selections) => {
+            processStage2Answer(q, isCorrect, false, selections);
+          });
+        } else {
+          questionTypeBadge.textContent = "Pilihan Ganda";
+          renderMultipleChoiceOptions(`S2_${q.id}`, q.options, q.answer, (isCorrect, selectedOrigKey) => {
+            processStage2Answer(q, isCorrect, false, selectedOrigKey);
+          }, existingAns);
+        }
+      }
+
+      startQuestionTimer();
+      typesetMath([document.getElementById("view-exam")]);
+    }
+
+    /**
+     * RENDER PILIHAN GANDA DENGAN FISHER-YATES SHUFFLE & 1 KALI KLIK
+     */
+    function renderMultipleChoiceOptions(cacheKey, optionsObj, correctOrigKey, onAnswerCallback, existingAns = null) {
+      const answerAreaEl = document.getElementById("answer-area");
+      answerAreaEl.innerHTML = "";
+
+      const origKeys = Object.keys(optionsObj);
+      const shuffledKeys = getShuffledOptionKeys(cacheKey, origKeys);
+      const displayLetters = ["A", "B", "C", "D", "E"];
+
+      shuffledKeys.forEach((origKey, idx) => {
+        const displayLabel = displayLetters[idx];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-card w-full text-left p-3.5 sm:p-4 rounded-xl border-2 border-slate-200 bg-white flex items-center gap-3.5 shadow-sm";
+
+        const badge = document.createElement("span");
+        badge.className = "w-8 h-8 rounded-lg bg-slate-100 text-slate-700 font-extrabold text-xs sm:text-sm flex items-center justify-center shrink-0 border border-slate-200";
+        badge.textContent = displayLabel;
+
+        const labelText = document.createElement("span");
+        labelText.className = "text-sm sm:text-base font-medium text-slate-800";
+        labelText.innerHTML = optionsObj[origKey];
+
+        btn.appendChild(badge);
+        btn.appendChild(labelText);
+
+        if (existingAns) {
+          btn.disabled = true;
+          if (existingAns.userAnswer === origKey) {
+            if (existingAns.isCorrect) {
+              btn.classList.remove("border-slate-200", "bg-white");
+              btn.classList.add("bg-emerald-600", "border-emerald-700", "text-white");
+              badge.classList.add("bg-emerald-700", "text-white", "border-emerald-500");
+              labelText.classList.add("text-white");
+            } else {
+              btn.classList.remove("border-slate-200", "bg-white");
+              btn.classList.add("bg-rose-600", "border-rose-700", "text-white");
+              badge.classList.add("bg-rose-700", "text-white", "border-rose-500");
+              labelText.classList.add("text-white");
+            }
+          }
+        } else {
+          btn.addEventListener("click", () => {
+            if (isTransitioning) return;
+            isTransitioning = true;
+
+            // Kunci semua tombol pilihan segera (1 kali klik)
+            const allBtns = answerAreaEl.querySelectorAll("button");
+            allBtns.forEach((b) => (b.disabled = true));
+
+            const isCorrect = origKey === correctOrigKey;
+            btn.classList.remove("border-slate-200", "bg-white");
+            if (isCorrect) {
+              btn.classList.add("bg-emerald-600", "border-emerald-700", "text-white");
+              badge.classList.remove("bg-slate-100", "text-slate-700");
+              badge.classList.add("bg-emerald-700", "text-white", "border-emerald-500");
+              labelText.classList.remove("text-slate-800");
+              labelText.classList.add("text-white");
+            } else {
+              btn.classList.add("bg-rose-600", "border-rose-700", "text-white");
+              badge.classList.remove("bg-slate-100", "text-slate-700");
+              badge.classList.add("bg-rose-700", "text-white", "border-rose-500");
+              labelText.classList.remove("text-slate-800");
+              labelText.classList.add("text-white");
+            }
+
+            setTimeout(() => {
+              onAnswerCallback(isCorrect, origKey);
+            }, 620);
+          });
+        }
+
+        answerAreaEl.appendChild(btn);
+      });
+    }
+
+    /**
+     * RENDER SOAL ISIAN SINGKAT (BILANGAN BULAT POSITIF)
+     */
+    function renderShortInputQuestion(q, existingAns, onAnswerCallback) {
+      const answerAreaEl = document.getElementById("answer-area");
+      answerAreaEl.innerHTML = "";
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "max-w-md space-y-3";
+
+      const input = document.createElement("input");
+      input.type = "number";
+      input.inputMode = "numeric";
+      input.min = "1";
+      input.placeholder = "Masukkan angka bilangan bulat positif...";
+      input.className = "w-full px-4 py-3.5 rounded-xl border-2 border-slate-300 font-mono text-base sm:text-lg font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition";
+
+      const submitBtn = document.createElement("button");
+      submitBtn.type = "button";
+      submitBtn.className = "px-6 py-3 rounded-xl font-bold text-sm text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed shadow-sm transition";
+      submitBtn.textContent = "Kunci Jawaban";
+
+      if (existingAns) {
+        input.value = existingAns.userAnswer || "";
+        input.disabled = true;
+        submitBtn.disabled = true;
+        if (existingAns.isCorrect) {
+          input.classList.add("bg-emerald-600", "border-emerald-700", "text-white");
+        } else {
+          input.classList.add("bg-rose-600", "border-rose-700", "text-white");
+        }
+      } else {
+        const handleSubmit = () => {
+          const rawVal = input.value.trim();
+          if (!rawVal || isTransitioning) return;
+          isTransitioning = true;
+          input.disabled = true;
+          submitBtn.disabled = true;
+
+          const isCorrect = parseInt(rawVal, 10) === parseInt(q.answer, 10);
+          input.classList.remove("border-slate-300", "text-slate-900");
+          if (isCorrect) {
+            input.classList.add("bg-emerald-600", "border-emerald-700", "text-white");
+          } else {
+            input.classList.add("bg-rose-600", "border-rose-700", "text-white");
+          }
+
+          setTimeout(() => {
+            onAnswerCallback(isCorrect, rawVal);
+          }, 620);
+        };
+
+        submitBtn.addEventListener("click", handleSubmit);
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            handleSubmit();
+          }
+        });
+      }
+
+      wrapper.appendChild(input);
+      wrapper.appendChild(submitBtn);
+      answerAreaEl.appendChild(wrapper);
+    }
+
+    /**
+     * RENDER SOAL PILIHAN GANDA KOMPLEKS (TABEL BENAR / SALAH)
+     */
+    function renderTableTrueFalseQuestion(q, existingAns, onAnswerCallback) {
+      const answerAreaEl = document.getElementById("answer-area");
+      answerAreaEl.innerHTML = "";
+
+      const selections = existingAns && Array.isArray(existingAns.userAnswer)
+        ? [...existingAns.userAnswer]
+        : new Array(q.statements.length).fill(null);
+
+      const tableBox = document.createElement("div");
+      tableBox.className = "rounded-xl border-2 border-slate-200 overflow-hidden";
+
+      const headerRow = document.createElement("div");
+      headerRow.className = "grid grid-cols-12 bg-slate-100 border-b border-slate-200 px-4 py-2.5 text-xs font-extrabold text-slate-700 uppercase";
+      headerRow.innerHTML = `
+        <div class="col-span-7 sm:col-span-8">Pernyataan</div>
+        <div class="col-span-5 sm:col-span-4 text-center">Pilihan (1x Klik)</div>
+      `;
+      tableBox.appendChild(headerRow);
+
+      q.statements.forEach((stmt, idx) => {
+        const row = document.createElement("div");
+        row.className = "grid grid-cols-12 items-center gap-2 px-4 py-3.5 border-b last:border-b-0 border-slate-200 bg-white";
+
+        const stmtCol = document.createElement("div");
+        stmtCol.className = "col-span-7 sm:col-span-8 text-xs sm:text-sm font-medium text-slate-800 leading-relaxed";
+        stmtCol.innerHTML = stmt;
+
+        const btnCol = document.createElement("div");
+        btnCol.className = "col-span-5 sm:col-span-4 flex items-center justify-center gap-2";
+
+        ["Benar", "Salah"].forEach((choice) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = choice;
+          b.className = "px-2.5 sm:px-3.5 py-1.5 rounded-lg border-2 border-slate-200 text-xs font-bold text-slate-700 hover:border-blue-500 transition disabled:cursor-not-allowed";
+
+          if (existingAns) {
+            b.disabled = true;
+            if (selections[idx] === choice) {
+              b.classList.remove("border-slate-200", "text-slate-700");
+              if (existingAns.isCorrect) {
+                b.classList.add("bg-emerald-600", "border-emerald-700", "text-white");
+              } else {
+                b.classList.add("bg-rose-600", "border-rose-700", "text-white");
+              }
+            }
+          } else {
+            b.addEventListener("click", () => {
+              if (selections[idx] !== null || isTransitioning) return;
+              selections[idx] = choice;
+
+              // Kunci kedua tombol di baris ini (1x klik per baris)
+              const rowBtns = btnCol.querySelectorAll("button");
+              rowBtns.forEach((rb) => (rb.disabled = true));
+
+              b.classList.remove("border-slate-200", "text-slate-700");
+              b.classList.add("bg-blue-600", "border-blue-700", "text-white");
+
+              // Jika ketiga pernyataan sudah terisi
+              if (selections.every((s) => s !== null)) {
+                isTransitioning = true;
+                const isAllCorrect = selections.every((val, i) => val === q.answer[i]);
+
+                // Ubah warna keseluruhan kotak tabel & tombol terpilih sesuai hasil
+                tableBox.classList.remove("border-slate-200");
+                if (isAllCorrect) {
+                  tableBox.classList.add("border-emerald-600");
+                  tableBox.querySelectorAll("button.bg-blue-600").forEach((selBtn) => {
+                    selBtn.classList.remove("bg-blue-600", "border-blue-700");
+                    selBtn.classList.add("bg-emerald-600", "border-emerald-700");
+                  });
+                } else {
+                  tableBox.classList.add("border-rose-600");
+                  tableBox.querySelectorAll("button.bg-blue-600").forEach((selBtn) => {
+                    selBtn.classList.remove("bg-blue-600", "border-blue-700");
+                    selBtn.classList.add("bg-rose-600", "border-rose-700");
+                  });
+                }
+
+                setTimeout(() => {
+                  onAnswerCallback(isAllCorrect, selections);
+                }, 650);
+              }
+            });
+          }
+
+          btnCol.appendChild(b);
+        });
+
+        row.appendChild(stmtCol);
+        row.appendChild(btnCol);
+        tableBox.appendChild(row);
+      });
+
+      answerAreaEl.appendChild(tableBox);
+    }
+
+    /**
+     * RENDER PALET NOMOR SOAL TAHAP 2
+     */
+    function renderStage2Palette() {
+      const grid = document.getElementById("stage2-palette-grid");
+      grid.innerHTML = "";
+
+      STAGE2_QUESTIONS.forEach((q, idx) => {
+        const item = document.createElement("div");
+        const ans = appState.stage2Answers[q.id];
+        const isCurrent = idx === appState.currentStage2Idx;
+
+        let classes = "h-9 rounded-lg font-mono font-bold text-xs flex items-center justify-center border transition ";
+
+        if (ans) {
+          if (ans.isCorrect) {
+            classes += "bg-emerald-500 border-emerald-600 text-white ";
+          } else {
+            classes += "bg-rose-500 border-rose-600 text-white ";
+          }
+        } else {
+          classes += "bg-white border-slate-300 text-slate-600 ";
+        }
+
+        if (isCurrent) {
+          classes += "ring-2 ring-blue-600 ring-offset-2 ";
+        }
+
+        item.className = classes;
+        item.textContent = q.id;
+        grid.appendChild(item);
+      });
+    }
+
+    /**
+     * TRANSISI ADAPTIF TERBALIK (STAGE 1) & PROGRES STAGE 2
+     */
+    function processStage1Answer(questionObj, isCorrect, isTimeout, userAnswer) {
+      stopQuestionTimer();
+      appState.stage1History.push({
+        id: questionObj.id,
+        section: questionObj.section,
+        topic: questionObj.topic,
+        isCorrect: isCorrect,
+        isTimeout: isTimeout,
+        userAnswer: userAnswer
+      });
+
+      const currentSection = STAGE1_SECTIONS[appState.sectionIndex];
+
+      if (isCorrect) {
+        // JIKA BENAR pada nomor manapun di bagian tersebut -> LANGSUNG MELOMPAT KE SOAL TERAKHIR BAGIAN BERIKUTNYA
+        advanceToNextStage1Section();
+      } else {
+        // JIKA SALAH / TIMEOUT -> mundur ke soal sebelumnya dalam bagian yang sama
+        if (appState.currentStage1Id > currentSection.start) {
+          appState.currentStage1Id -= 1;
+          appState.remainingTime = currentSection.timeLimit;
+          saveDualState(appState);
+          renderCurrentQuestion();
+        } else {
+          // Sudah mencapai nomor paling awal di bagian ini dan masih salah -> lanjut ke bagian berikutnya
+          advanceToNextStage1Section();
+        }
+      }
+    }
+
+    function advanceToNextStage1Section() {
+      if (appState.sectionIndex + 1 < STAGE1_SECTIONS.length) {
+        appState.sectionIndex += 1;
+        const nextSec = STAGE1_SECTIONS[appState.sectionIndex];
+        appState.currentStage1Id = nextSec.end;
+        appState.remainingTime = nextSec.timeLimit;
+        saveDualState(appState);
+        renderCurrentQuestion();
+      } else {
+        // Bagian terakhir Tahap 1 selesai -> OTOMATIS langsung berpindah ke Tahap 2 tanpa konfirmasi manual
+        appState.stage = 2;
+        appState.currentStage2Idx = 0;
+        appState.remainingTime = EXAM_CONFIG.STAGE2_TIME_PER_QUESTION;
+        saveDualState(appState);
+        renderCurrentQuestion();
+      }
+    }
+
+    function processStage2Answer(questionObj, isCorrect, isTimeout, userAnswer) {
+      stopQuestionTimer();
+      appState.stage2Answers[questionObj.id] = {
+        id: questionObj.id,
+        topic: questionObj.topic,
+        isCorrect: isCorrect,
+        isTimeout: isTimeout,
+        userAnswer: userAnswer
+      };
+
+      if (appState.currentStage2Idx + 1 < STAGE2_QUESTIONS.length) {
+        appState.currentStage2Idx += 1;
+        appState.remainingTime = EXAM_CONFIG.STAGE2_TIME_PER_QUESTION;
+        saveDualState(appState);
+        renderCurrentQuestion();
+      } else {
+        // Seluruh soal Tahap 1 dan Tahap 2 telah selesai dikerjakan!
+        appState.allQuestionsDone = true;
+        renderStage2Palette();
+        saveDualState(appState);
+        renderCurrentQuestion();
+      }
+    }
+
+    function handleQuestionTimeout() {
+      if (isTransitioning) return;
+      isTransitioning = true;
+      if (appState.stage === 1) {
+        const q = getStage1QuestionById(appState.currentStage1Id);
+        processStage1Answer(q, false, true, "TIMEOUT");
+      } else {
+        const q = STAGE2_QUESTIONS[appState.currentStage2Idx];
+        processStage2Answer(q, false, true, "TIMEOUT");
+      }
+    }
+
+    /**
+     * KALKULASI SKOR, ANALISIS SUBTOPIK, & INTEGRASI SPREADSHEET
+     */
+    function computeResultsSummary() {
+      // Tahap 1
+      const s1Shown = appState.stage1History.length;
+      const s1Correct = appState.stage1History.filter((item) => item.isCorrect).length;
+      const s1Wrong = s1Shown - s1Correct;
+      const s1Score = s1Shown > 0 ? Math.round((s1Correct / s1Shown) * 100) : 0;
+
+      // Tahap 2
+      const s2Total = STAGE2_QUESTIONS.length;
+      const s2List = Object.values(appState.stage2Answers);
+      const s2Correct = s2List.filter((item) => item.isCorrect).length;
+      const s2Wrong = s2Total - s2Correct;
+      const s2Score = Math.round((s2Correct / s2Total) * 100);
+
+      const totalCorrect = s1Correct + s2Correct;
+      const totalWrong = s1Wrong + s2Wrong;
+      const durationStr = formatMMSS(appState.cumulativeDuration);
+      const tabSwitchStr = `${appState.tabSwitchCount} kali`;
+
+      // Analisis per Subtopik Tahap 1
+      const stage1Subtopics = STAGE1_SECTIONS.map((sec) => {
+        const items = appState.stage1History.filter((h) => h.section === sec.code);
+        const correctCount = items.filter((h) => h.isCorrect).length;
+        const totalCount = items.length;
+        const isMastered = totalCount > 0 && correctCount === totalCount;
+        return {
+          label: `Bagian ${sec.code} (${sec.name})`,
+          correct: correctCount,
+          total: totalCount,
+          isMastered
+        };
+      });
+
+      // Analisis per Subtopik Tahap 2
+      const s2TopicNames = [...new Set(STAGE2_QUESTIONS.map((q) => q.topic))];
+      const stage2Subtopics = s2TopicNames.map((tName) => {
+        const qs = STAGE2_QUESTIONS.filter((q) => q.topic === tName);
+        const correctCount = qs.filter((q) => appState.stage2Answers[q.id]?.isCorrect).length;
+        const totalCount = qs.length;
+        const isMastered = correctCount === totalCount;
+        return {
+          label: tName,
+          correct: correctCount,
+          total: totalCount,
+          isMastered
+        };
+      });
+
+      // Format Teks Analisis untuk Kolom 9 Spreadsheet & Clipboard
+      const lines = ["[TAHAP 1: KONSEP MATEMATIKA DASAR]"];
+      stage1Subtopics.forEach((st) => {
+        const status = st.isMastered ? "Tuntas" : "Perlu Penguatan";
+        lines.push(`- ${st.label}: ${status} (${st.correct}/${st.total})`);
+      });
+      lines.push("");
+      lines.push("[TAHAP 2: PENALARAN MATEMATIKA]");
+      stage2Subtopics.forEach((st) => {
+        const status = st.isMastered ? "Tuntas" : "Perlu Penguatan";
+        lines.push(`- ${st.label}: ${status} (${st.correct}/${st.total})`);
+      });
+
+      const rawAnalysisString = lines.join("\n");
+      const nilaiFormatted = `MatDas: ${s1Score} (${s1Correct}/${s1Shown}) | PM: ${s2Score} (${s2Correct}/${s2Total})`;
+
+      return {
+        s1Score,
+        s1Correct,
+        s1Shown,
+        s2Score,
+        s2Correct,
+        s2Total,
+        totalCorrect,
+        totalWrong,
+        durationStr,
+        tabSwitchStr,
+        stage1Subtopics,
+        stage2Subtopics,
+        rawAnalysisString,
+        nilaiFormatted
+      };
+    }
+
+    async function sendPayloadToGoogleSheets(payload) {
+      if (!GOOGLE_SCRIPT_WEB_APP_URL || GOOGLE_SCRIPT_WEB_APP_URL.trim() === "") {
+        return;
+      }
+      try {
+        await fetch(GOOGLE_SCRIPT_WEB_APP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        // Fail silently agar tidak mengganggu pengalaman siswa
+      }
+    }
+
+    /**
+     * RENDER CLOSING PAGE
+     */
+    function renderClosingPage() {
+      stopQuestionTimer();
+      updateHeaderDisplay();
+      switchView("view-closing");
+
+      const res = computeResultsSummary();
+      const needsReflection = appState.tabSwitchCount > 3;
+
+      // Kirim rekap otomatis ke Google Spreadsheet jika belum dikirim
+      if (!appState.syncedInitialToSheets) {
+        appState.syncedInitialToSheets = true;
+        saveDualState(appState);
+
+        sendPayloadToGoogleSheets({
+          action: "submit_exam",
+          attemptId: appState.attemptId,
+          namaSiswa: appState.studentName,
+          kelas: appState.studentClass,
+          nilai: res.nilaiFormatted,
+          jumlahBenar: res.totalCorrect,
+          jumlahSalah: res.totalWrong,
+          durasiPengerjaan: res.durationStr,
+          keluarTab: res.tabSwitchStr,
+          analisisLatihan: res.rawAnalysisString,
+          jawabanRefleksi: !needsReflection
+            ? "- (Keluar tab <= 3 kali)"
+            : appState.reflectionSubmitted
+              ? `1. Mengapa aku melakukan hal ini?\n${appState.reflectionQ1}\n\n2. Apakah latihan berikutnya aku bisa melakukannya dengan fokus tanpa terganggu dengan hal lain?\n${appState.reflectionQ2}`
+              : "(Menunggu pengisian refleksi wajib siswa)"
+        });
+      }
+
+      document.getElementById("closing-student-identity").textContent =
+        `${appState.studentName} — Kelas ${appState.studentClass}`;
+
+      document.getElementById("score-matdas-value").textContent = res.s1Score;
+      document.getElementById("score-matdas-detail").textContent = `${res.s1Correct} / ${res.s1Shown} soal`;
+
+      document.getElementById("score-pm-value").textContent = res.s2Score;
+      document.getElementById("score-pm-detail").textContent = `${res.s2Correct} / ${res.s2Total} soal`;
+
+      document.getElementById("summary-total-correct").textContent = res.totalCorrect;
+      document.getElementById("summary-total-wrong").textContent = res.totalWrong;
+      document.getElementById("summary-total-duration").textContent = res.durationStr;
+
+      // Simpan teks mentah pada textarea hidden
+      document.getElementById("raw-analysis-hidden").value = res.rawAnalysisString;
+
+      // Render Kartu Subtopik Tahap 1
+      const s1Container = document.getElementById("subtopic-cards-stage1");
+      s1Container.innerHTML = "";
+      res.stage1Subtopics.forEach((st) => {
+        s1Container.appendChild(createSubtopicCard(st));
+      });
+
+      // Render Kartu Subtopik Tahap 2
+      const s2Container = document.getElementById("subtopic-cards-stage2");
+      s2Container.innerHTML = "";
+      res.stage2Subtopics.forEach((st) => {
+        s2Container.appendChild(createSubtopicCard(st));
+      });
+
+      // Render Rekomendasi Klinik PR BA
+      const klinikList = document.getElementById("klinik-pr-list");
+      klinikList.innerHTML = "";
+      const weakTopics = [...res.stage1Subtopics, ...res.stage2Subtopics].filter((t) => !t.isMastered);
+
+      if (weakTopics.length === 0) {
+        const li = document.createElement("li");
+        li.className = "flex items-center gap-2 font-semibold text-emerald-800";
+        li.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span> Luar biasa! Seluruh subtopik telah tuntas. Kamu siap melanjutkan ke latihan pengayaan HOTS SNBT di sesi Klinik PR.`;
+        klinikList.appendChild(li);
+      } else {
+        weakTopics.forEach((wt) => {
+          const li = document.createElement("li");
+          li.className = "flex items-start gap-2.5 bg-white/80 px-3.5 py-2.5 rounded-xl border border-blue-100";
+          li.innerHTML = `
+            <span class="w-2 h-2 rounded-full bg-rose-500 mt-1.5 shrink-0"></span>
+            <div>
+              <span class="font-bold text-slate-900">${wt.label}</span>
+              <span class="text-xs font-semibold text-rose-700 ml-1.5">(Skor Latihan: ${wt.correct}/${wt.total})</span>
+            </div>
+          `;
+          klinikList.appendChild(li);
+        });
+      }
+
+      // Frekuensi Keluar Tab di bagian closing paling bawah
+      document.getElementById("closing-tab-switch-badge").textContent = res.tabSwitchStr;
+
+      // Tampilkan Refleksi HANYA jika keluar tab lebih dari 3 kali (> 3)
+      const reflectionBox = document.getElementById("reflection-box");
+      if (needsReflection) {
+        reflectionBox.classList.remove("hidden");
+
+        // Greeting Refleksi sesuai nama siswa
+        document.getElementById("reflection-greeting").textContent =
+          `Hai ${appState.studentName}, isilah refleksi ini sebelum kamu tutup websitenya`;
+
+        if (appState.reflectionSubmitted) {
+          document.getElementById("reflection-form").classList.add("hidden");
+          const doneBanner = document.getElementById("reflection-completed-banner");
+          doneBanner.classList.remove("hidden");
+          document.getElementById("reflection-saved-preview").innerHTML = `
+            <p><strong>1. Mengapa aku melakukan hal ini?</strong><br>${escapeHTML(appState.reflectionQ1)}</p>
+            <p class="mt-1"><strong>2. Apakah latihan berikutnya aku bisa melakukannya dengan fokus tanpa terganggu dengan hal lain?</strong><br>${escapeHTML(appState.reflectionQ2)}</p>
+          `;
+        } else {
+          // Aktifkan penguncian halaman penuh sampai refleksi dikirim
+          engageAntiCloseLock();
+          setTimeout(() => {
+            reflectionBox.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 300);
+        }
+      } else {
+        reflectionBox.classList.add("hidden");
+      }
+
+      typesetMath([document.getElementById("view-closing")]);
+    }
+
+    function createSubtopicCard(st) {
+      const card = document.createElement("div");
+      card.className = "p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-2";
+
+      const badgeClass = st.isMastered
+        ? "bg-emerald-100 text-emerald-800 border-emerald-200"
+        : "bg-rose-100 text-rose-800 border-rose-200";
+      const badgeText = st.isMastered ? "Tuntas" : "Perlu Penguatan";
+
+      card.innerHTML = `
+        <p class="text-xs sm:text-sm font-bold text-slate-800 leading-snug">${st.label}</p>
+        <div class="flex items-center justify-between pt-1">
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${badgeClass}">${badgeText}</span>
+          <span class="font-mono text-xs font-bold text-slate-600">${st.correct}/${st.total}</span>
+        </div>
+      `;
+      return card;
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    /**
+     * INISIALISASI EVENT LISTENER & BOOTSTRAP APLIKASI
+     */
+    document.addEventListener("DOMContentLoaded", async () => {
+      const saved = await loadDualState();
+
+      if (saved && saved.status === "COMPLETED") {
+        // Single Attempt Lock: langsung ke Closing Page tanpa opsi mengulang
+        appState = { ...appState, ...saved };
+        renderClosingPage();
+        return;
+      }
+
+      if (saved && saved.status === "IN_PROGRESS") {
+        // Direct Resume: bypass halaman awal & langsung masuk ke soal terakhir
+        appState = { ...appState, ...saved };
+        renderCurrentQuestion();
+        return;
+      }
+
+      // Cek Periode / Deadline Latihan
+      const deadlineCheck = checkDeadlineStatus();
+      if (!deadlineCheck.allowed) {
+        document.getElementById("deadline-title").textContent = deadlineCheck.title;
+        document.getElementById("deadline-message").innerHTML = deadlineCheck.message;
+        switchView("view-deadline");
+        return;
+      }
+
+      // Tampilkan Halaman Awal (Welcoming Page)
+      switchView("view-welcome");
+
+      const nameInput = document.getElementById("input-student-name");
+      const classSelect = document.getElementById("select-student-class");
+      const startBtn = document.getElementById("btn-start-exam");
+      const identityForm = document.getElementById("identity-form");
+
+      function validateFormInputs() {
+        const isNameValid = nameInput.value.trim().length > 0;
+        const isClassValid = classSelect.value.trim().length > 0;
+        startBtn.disabled = !(isNameValid && isClassValid);
+      }
+
+      nameInput.addEventListener("input", validateFormInputs);
+      classSelect.addEventListener("change", validateFormInputs);
+
+      identityForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const trimmedName = nameInput.value.trim();
+        const selectedClass = classSelect.value.trim();
+        if (!trimmedName || !selectedClass) return;
+
+        // Aktifkan mode Full Screen otomatis saat tombol "Mulai Latihan" diklik
+        requestCrossBrowserFullscreen();
+
+        appState.attemptId = generateAttemptId();
+        appState.studentName = trimmedName;
+        appState.studentClass = selectedClass;
+        appState.status = "IN_PROGRESS";
+        appState.stage = 1;
+        appState.sectionIndex = 0;
+        appState.currentStage1Id = STAGE1_SECTIONS[0].end; // Nomor 6 (Bagian A)
+        appState.remainingTime = STAGE1_SECTIONS[0].timeLimit; // 30 detik
+        appState.cumulativeDuration = 0;
+        appState.tabSwitchCount = 0;
+
+        saveDualState(appState);
+        renderCurrentQuestion();
+      });
+    });
+
+    // Tombol "Selesai Latihan & Lihat Analisis Skor"
+    document.getElementById("btn-finish-exam").addEventListener("click", () => {
+      appState.status = "COMPLETED";
+      saveDualState(appState);
+      renderClosingPage();
+    });
+
+    // Tombol "Salin Laporan Analisis"
+    document.getElementById("btn-copy-analysis").addEventListener("click", async () => {
+      const rawText = document.getElementById("raw-analysis-hidden").value;
+      const copyBtnText = document.getElementById("copy-btn-text");
+      try {
+        await navigator.clipboard.writeText(rawText);
+        copyBtnText.textContent = "Laporan Tersalin!";
+        setTimeout(() => {
+          copyBtnText.textContent = "Salin Laporan Analisis";
+        }, 2000);
+      } catch (err) {
+        const ta = document.getElementById("raw-analysis-hidden");
+        ta.classList.remove("hidden");
+        ta.style.display = "block";
+        ta.select();
+        document.execCommand("copy");
+        ta.style.display = "none";
+        ta.classList.add("hidden");
+        copyBtnText.textContent = "Laporan Tersalin!";
+        setTimeout(() => {
+          copyBtnText.textContent = "Salin Laporan Analisis";
+        }, 2000);
+      }
+    });
+
+    // Form Refleksi Wajib
+    document.getElementById("reflection-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const q1Val = document.getElementById("reflection-q1").value.trim();
+      const q2Val = document.getElementById("reflection-q2").value.trim();
+      if (!q1Val || !q2Val) return;
+
+      const submitBtn = document.getElementById("btn-submit-reflection");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Menyimpan Refleksi...";
+
+      appState.reflectionSubmitted = true;
+      appState.reflectionQ1 = q1Val;
+      appState.reflectionQ2 = q2Val;
+      saveDualState(appState);
+
+      const formattedReflection =
+        `1. Mengapa aku melakukan hal ini?\n${q1Val}\n\n` +
+        `2. Apakah latihan berikutnya aku bisa melakukannya dengan fokus tanpa terganggu dengan hal lain?\n${q2Val}`;
+
+      const res = computeResultsSummary();
+
+      await sendPayloadToGoogleSheets({
+        action: "submit_reflection",
+        attemptId: appState.attemptId,
+        namaSiswa: appState.studentName,
+        kelas: appState.studentClass,
+        nilai: res.nilaiFormatted,
+        jumlahBenar: res.totalCorrect,
+        jumlahSalah: res.totalWrong,
+        durasiPengerjaan: res.durationStr,
+        keluarTab: res.tabSwitchStr,
+        analisisLatihan: res.rawAnalysisString,
+        jawabanRefleksi: formattedReflection
+      });
+
+      renderClosingPage();
+    });
+  </script>
+</body>
+</html>
